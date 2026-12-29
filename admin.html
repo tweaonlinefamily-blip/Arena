@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin Panel | TWEA Online Family</title>
+<style>
+:root{--navy:#0b1c3d;--gold:#c9a227;--gold-light:#e6c65c;--cream:#f7f4ee;--text:#1d2433;--muted:#5a6478;--radius:14px;--shadow:0 8px 30px rgba(11,28,61,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--cream);line-height:1.65}
+a{color:inherit;text-decoration:none}
+
+.topbar{background:var(--navy);color:#cfd8ea;font-size:.82rem;padding:.45rem 1.2rem;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;justify-content:center;text-align:center}
+.topbar strong{color:var(--gold-light)}
+
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid #e7e2d8}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.2rem;gap:1rem}
+.brand{display:flex;align-items:center;gap:.7rem}
+.logo{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--navy),#12295c);color:var(--gold-light);display:grid;place-items:center;font-weight:800;border:2px solid var(--gold);flex:none}
+.brand-text b{display:block;font-size:.95rem;line-height:1.15;color:var(--navy)}
+.brand-text span{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+.btn{display:inline-block;padding:.65rem 1.25rem;border-radius:999px;font-weight:700;font-size:.9rem;cursor:pointer;border:none;transition:.25s;text-align:center}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#20180a}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-red{background:#e11d2e;color:#fff}
+.btn-red:hover{background:#b91c1c}
+
+section{padding:3rem 1.2rem}
+.container{max-width:1150px;margin:auto}
+
+/* LOGIN */
+.login-box{max-width:420px;margin:3rem auto;background:#fff;border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow)}
+.login-box h2{color:var(--navy);margin-bottom:.4rem;text-align:center}
+.login-box p{color:var(--muted);text-align:center;font-size:.88rem;margin-bottom:1.5rem}
+.field{margin-bottom:1rem}
+.field label{display:block;font-size:.82rem;font-weight:700;color:var(--navy);margin-bottom:.35rem}
+.field input{width:100%;padding:.8rem .9rem;border:1.5px solid #e2ddd2;border-radius:10px;font-family:inherit;font-size:.92rem;background:#fdfcf9}
+.field input:focus{outline:none;border-color:var(--gold);background:#fff}
+
+/* ADMIN */
+.hidden{display:none}
+.admin-head{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem}
+.admin-head h2{color:var(--navy)}
+.admin-stats{display:grid;gap:1rem;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));margin-bottom:1.5rem}
+.stat{background:#fff;border-radius:var(--radius);padding:1.2rem;text-align:center;box-shadow:var(--shadow)}
+.stat .num{font-size:2rem;font-weight:800;color:var(--gold)}
+.stat .lbl{font-size:.82rem;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}
+
+.table-wrap{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+thead{background:var(--navy);color:#fff}
+th,td{padding:.8rem 1rem;text-align:left;border-bottom:1px solid #eee}
+th{font-weight:700;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em}
+tbody tr:hover{background:#fdfcf9}
+td{color:var(--text);max-width:200px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.del-btn{background:#e11d2e;color:#fff;border:none;padding:.35rem .7rem;border-radius:6px;font-size:.75rem;font-weight:700;cursor:pointer}
+.del-btn:hover{background:#b91c1c}
+.empty{text-align:center;padding:3rem;color:var(--muted)}
+.loading{text-align:center;padding:2rem;color:var(--muted)}
+
+.form-msg{display:none;margin-top:1rem;padding:.9rem 1rem;border-radius:10px;font-size:.88rem;font-weight:600}
+.form-msg.show{display:block}
+.form-msg.error{background:#fde8e8;color:#b91c1c}
+.form-msg.success{background:#e8f7ee;color:#1b6b46}
+
+@media(max-width:560px){
+  .admin-head{flex-direction:column;align-items:flex-start}
+  table{font-size:.78rem}
+  th,td{padding:.6rem .5rem}
+}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>📍 <strong>Headquarters:</strong> Your Church Address, City, Country</span>
+  <span>📞 <strong>Phone:</strong> 08037132467</span>
+</div>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand">
+      <div class="logo">TW</div>
+      <div class="brand-text"><b>TWEA Online Family</b><span>Admin Panel</span></div>
+    </a>
+  </div>
+</header>
+
+<!-- LOGIN VIEW -->
+<section id="loginView">
+  <div class="login-box">
+    <h2>🔐 Admin Login</h2>
+    <p>Restricted to authorized administrators only</p>
+    <form id="loginForm">
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="loginEmail" required placeholder="admin@example.com">
+      </div>
+      <div class="field">
+        <label>Password</label>
+        <input type="password" id="loginPassword" required placeholder="••••••••">
+      </div>
+      <button type="submit" class="btn btn-gold" id="loginBtn" style="width:100%">Sign In</button>
+      <div class="form-msg" id="loginMsg"></div>
+    </form>
+  </div>
+</section>
+
+<!-- ADMIN VIEW -->
+<section id="adminView" class="hidden">
+  <div class="container">
+
+    <div class="admin-head">
+      <h2>👥 Members Management</h2>
+      <div>
+        <button class="btn btn-gold" onclick="loadMembers()" style="font-size:.82rem;padding:.5rem 1rem">↻ Refresh</button>
+        <button class="btn btn-red" onclick="logout()" style="font-size:.82rem;padding:.5rem 1rem">Sign Out</button>
+      </div>
+    </div>
+
+    <div class="admin-stats">
+      <div class="stat"><div class="num" id="totalCount">0</div><div class="lbl">Total Members</div></div>
+      <div class="stat"><div class="num" id="todayCount">0</div><div class="lbl">Registered Today</div></div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Date</th>
+            <th>Full Name</th>
+            <th>Phone</th>
+            <th>Email</th>
+            <th>Gender</th>
+            <th>Occupation</th>
+            <th>Address</th>
+            <th>Prayer Request</th>
+            <th>Action</th>
+          </tr>
+        </thead>
+        <tbody id="membersBody">
+          <tr><td colspan="9" class="loading">Loading members...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+  </div>
+</section>
+
+<footer style="background:var(--navy);color:#b9c5dd;padding:2rem 1.2rem;text-align:center;font-size:.8rem;color:#8895b0">
+  © <span id="yr"></span> TWEA Online Family — Admin Panel
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ============================================
+// SUPABASE CREDENTIALS
+// ============================================
+var SUPABASE_URL = "https://oganpfzqowumhtswmylt.supabase.co";
+var SUPABASE_KEY = "sb_publishable_uHcl9Mk7ZaVfvrBAhAOODg_kJaiCGVR";
+var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+// Admin email (only this email can access)
+var ADMIN_EMAIL = "humblevideo@gmail.com";
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+// ============================================
+// CHECK SESSION ON LOAD
+// ============================================
+async function checkSession() {
+  var res = await sb.auth.getSession();
+  if (res.data.session) {
+    if (res.data.session.user.email === ADMIN_EMAIL) {
+      showAdmin();
+    } else {
+      await sb.auth.signOut();
+      showLogin();
+    }
+  } else {
+    showLogin();
+  }
+}
+
+function showLogin() {
+  document.getElementById('loginView').classList.remove('hidden');
+  document.getElementById('adminView').classList.add('hidden');
+}
+
+function showAdmin() {
+  document.getElementById('loginView').classList.add('hidden');
+  document.getElementById('adminView').classList.remove('hidden');
+  loadMembers();
+}
+
+// ============================================
+// LOGIN
+// ============================================
+document.getElementById('loginForm').addEventListener('submit', async function(e) {
+  e.preventDefault();
+  var msg = document.getElementById('loginMsg');
+  var btn = document.getElementById('loginBtn');
+  var email = document.getElementById('loginEmail').value.trim();
+  var password = document.getElementById('loginPassword').value;
+
+  msg.className = 'form-msg';
+
+  // Check email is admin
+  if (email !== ADMIN_EMAIL) {
+    msg.className = 'form-msg error show';
+    msg.textContent = 'Access denied. This account is not authorized.';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Signing in...';
+
+  var res = await sb.auth.signInWithPassword({ email: email, password: password });
+
+  btn.disabled = false;
+  btn.textContent = 'Sign In';
+
+  if (res.error) {
+    msg.className = 'form-msg error show';
+    msg.textContent = 'Login failed: ' + res.error.message;
+  } else {
+    showAdmin();
+  }
+});
+
+// ============================================
+// LOGOUT
+// ============================================
+async function logout() {
+  await sb.auth.signOut();
+  showLogin();
+  document.getElementById('loginForm').reset();
+}
+
+// ============================================
+// LOAD MEMBERS
+// ============================================
+async function loadMembers() {
+  var tbody = document.getElementById('membersBody');
+  tbody.innerHTML = '<tr><td colspan="9" class="loading">Loading members...</td></tr>';
+
+  var res = await sb.from('members').select('*').order('created_at', { ascending: false });
+
+  if (res.error) {
+    tbody.innerHTML = '<tr><td colspan="9" class="empty">Error loading members: ' + res.error.message + '</td></tr>';
+    return;
+  }
+
+  var members = res.data || [];
+
+  // Stats
+  document.getElementById('totalCount').textContent = members.length;
+  var today = new Date().toDateString();
+  var todayCount = members.filter(function(m) {
+    return new Date(m.created_at).toDateString() === today;
+  }).length;
+  document.getElementById('todayCount').textContent = todayCount;
+
+  // Table
+  if (members.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="9" class="empty">No members registered yet.</td></tr>';
+    return;
+  }
+
+  tbody.innerHTML = members.map(function(m) {
+    var date = new Date(m.created_at).toLocaleDateString();
+    return '<tr>' +
+      '<td>' + date + '</td>' +
+      '<td>' + escapeHtml(m.full_name) + '</td>' +
+      '<td>' + escapeHtml(m.phone) + '</td>' +
+      '<td>' + escapeHtml(m.email || '—') + '</td>' +
+      '<td>' + escapeHtml(m.gender || '—') + '</td>' +
+      '<td>' + escapeHtml(m.occupation || '—') + '</td>' +
+      '<td>' + escapeHtml(m.address || '—') + '</td>' +
+      '<td title="' + escapeHtml(m.prayer_request || '') + '">' + escapeHtml((m.prayer_request || '—').substring(0, 40)) + '</td>' +
+      '<td><button class="del-btn" onclick="deleteMember(' + m.id + ')">Delete</button></td>' +
+    '</tr>';
+  }).join('');
+}
+
+// ============================================
+// DELETE MEMBER
+// ============================================
+async function deleteMember(id) {
+  if (!confirm('Delete this member? This cannot be undone.')) return;
+
+  var res = await sb.from('members').delete().eq('id', id);
+  if (res.error) {
+    alert('Delete failed: ' + res.error.message);
+  } else {
+    loadMembers();
+  }
+}
+
+// ============================================
+// ESCAPE HTML
+// ============================================
+function escapeHtml(text) {
+  if (!text) return '';
+  var div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
+// ============================================
+// INIT
+// ============================================
+checkSession();
+</script>
+</body>
+</html>
