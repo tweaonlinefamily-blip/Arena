@@ -3,8 +3,179 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Live Service | True Worshippers Evangelical Assembly Int'l</title>
-<link rel="stylesheet" href="style.css">
+<title>TWEA Online Family | True Worshippers Evangelical Assembly Inc.</title>
+<style>
+:root{--navy:#0b1c3d;--navy-light:#12295c;--gold:#c9a227;--gold-light:#e6c65c;--cream:#f7f4ee;--text:#1d2433;--muted:#5a6478;--radius:14px;--shadow:0 8px 30px rgba(11,28,61,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--cream);line-height:1.65}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+
+.topbar{background:var(--navy);color:#cfd8ea;font-size:.82rem;padding:.45rem 1.2rem;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;justify-content:center;text-align:center}
+.topbar strong{color:var(--gold-light)}
+
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid #e7e2d8}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.2rem;gap:1rem;position:relative}
+.brand{display:flex;align-items:center;gap:.7rem;cursor:pointer}
+.logo{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy-light));color:var(--gold-light);display:grid;place-items:center;font-weight:800;border:2px solid var(--gold);flex:none}
+.brand-text b{display:block;font-size:.95rem;line-height:1.15;color:var(--navy)}
+.brand-text span{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+nav ul{list-style:none;display:flex;gap:.2rem;align-items:center;flex-wrap:wrap}
+nav a{padding:.5rem .72rem;border-radius:8px;font-size:.88rem;font-weight:600;color:var(--navy);transition:.2s;cursor:pointer}
+nav a:hover,nav a.active{background:var(--cream);color:var(--gold)}
+.btn{display:inline-block;padding:.65rem 1.25rem;border-radius:999px;font-weight:700;font-size:.9rem;cursor:pointer;border:none;transition:.25s;text-align:center}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#20180a}
+.btn-gold:hover{transform:translateY(-2px)}
+.btn-navy{background:var(--navy);color:#fff}
+.btn-outline{border:2px solid var(--gold);color:var(--navy);background:transparent}
+.hamburger{display:none;background:none;border:none;font-size:1.6rem;color:var(--navy);cursor:pointer}
+
+.page{display:none}
+.page.active{display:block}
+
+.page-hero{background:linear-gradient(rgba(8,20,45,.82),rgba(8,20,45,.88)),url('https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1600&q=80') center/cover;color:#fff;text-align:center;padding:4rem 1.2rem}
+.page-hero h1{font-size:clamp(1.7rem,4.5vw,2.8rem);font-weight:800}
+.page-hero p{color:#cfd8ea;max-width:640px;margin:.8rem auto 0}
+
+.hero{min-height:82vh;display:grid;place-items:center;text-align:center;padding:5rem 1.2rem;color:#fff;background:linear-gradient(rgba(8,20,45,.78),rgba(8,20,45,.86)),url('https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1600&q=80') center/cover}
+.hero h1{font-size:clamp(1.9rem,5vw,3.4rem);font-weight:800}
+.hero h1 em{color:var(--gold-light);font-style:normal}
+.hero p{max-width:640px;margin:1.2rem auto 2rem;color:#dbe2f0}
+.hero-tag{display:inline-block;font-size:.75rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-light);border:1px solid rgba(230,198,92,.5);padding:.4rem 1rem;border-radius:999px;margin-bottom:1.4rem}
+.hero-actions{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center}
+
+section{padding:4.5rem 1.2rem}
+.container{max-width:1150px;margin:auto}
+.section-head{text-align:center;max-width:720px;margin:0 auto 2.8rem}
+.section-head .eyebrow{font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:800}
+.section-head h2{font-size:clamp(1.5rem,3.4vw,2.2rem);color:var(--navy);margin:.4rem 0 .7rem;font-weight:800}
+.section-head p{color:var(--muted)}
+.alt{background:#fff}
+
+.grid{display:grid;gap:1.4rem}
+.g3{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.g4{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+.card{background:#fff;border-radius:var(--radius);padding:1.7rem;box-shadow:var(--shadow);border-top:4px solid var(--gold);transition:.25s;cursor:pointer}
+.card:hover{transform:translateY(-5px)}
+.card .icon{width:52px;height:52px;border-radius:12px;background:var(--navy);color:var(--gold-light);display:grid;place-items:center;font-size:1.35rem;margin-bottom:1rem}
+.card h3{color:var(--navy);font-size:1.08rem;margin-bottom:.5rem}
+.card p{color:var(--muted);font-size:.94rem}
+
+.vm{display:grid;gap:1.4rem;grid-template-columns:repeat(auto-fit,minmax(300px,1fr))}
+.vm-card{border-radius:var(--radius);padding:2rem;color:#fff}
+.vm-card.vision{background:linear-gradient(135deg,var(--navy),#1a3a7a)}
+.vm-card.mission{background:linear-gradient(135deg,#1b6b46,#2e9d68)}
+.vm-card h3{font-size:1.35rem;margin-bottom:.8rem;color:var(--gold-light)}
+.vm-card.mission h3{color:#d9ffe9}
+.vm-card p,.vm-card li{color:#e7eefb;font-size:.96rem}
+.vm-card ul{padding-left:1.2rem;margin-top:.6rem}
+.vm-card li{margin-bottom:.45rem}
+
+.motto{background:linear-gradient(135deg,#0b1c3d,#16336b);color:#fff;border-radius:var(--radius);padding:2rem;text-align:center;margin-top:1.6rem;box-shadow:var(--shadow)}
+.motto h3{color:var(--gold-light);font-size:1.2rem;margin-bottom:.7rem;letter-spacing:.05em;text-transform:uppercase}
+.motto p{color:#dbe2f0;font-size:1.05rem;font-style:italic}
+.motto .scripture{margin-top:1.2rem;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.15);color:#c9d4e8;font-size:.92rem}
+.motto .scripture strong{color:var(--gold-light)}
+.motto .family{margin-top:1.2rem;color:var(--gold-light);font-weight:700;letter-spacing:.08em;font-size:.95rem}
+
+.times{display:grid;gap:1.1rem;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.time{background:#fff;border-radius:var(--radius);padding:1.5rem;text-align:center;box-shadow:var(--shadow)}
+.time .day{font-weight:800;color:var(--navy)}
+.time .hour{font-size:1.55rem;font-weight:800;color:var(--gold);margin:.35rem 0}
+.time .desc{font-size:.85rem;color:var(--muted)}
+
+.minister{background:#fff;border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow);text-align:center;transition:.25s}
+.minister:hover{transform:translateY(-5px)}
+.minister .photo{height:220px;background:linear-gradient(135deg,var(--navy),#2a4a8f);display:grid;place-items:center;color:var(--gold-light);font-size:2.6rem;font-weight:800}
+.minister .info{padding:1.3rem}
+.minister h4{color:var(--navy)}
+.minister .role{color:var(--gold);font-size:.82rem;font-weight:700;text-transform:uppercase}
+.minister p{font-size:.88rem;color:var(--muted);margin-top:.6rem}
+
+.devotional{background:linear-gradient(135deg,#0b1c3d,#16336b);color:#fff;border-radius:var(--radius);padding:2.5rem}
+.devotional .date{color:var(--gold-light);font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+.devotional h3{font-size:clamp(1.3rem,3vw,1.9rem);margin:.6rem 0 1rem;color:#fff}
+.devotional .verse{font-style:italic;border-left:3px solid var(--gold);padding-left:1rem;color:#dbe2f0;margin-bottom:1rem}
+.devotional p{color:#c9d4e8;margin-bottom:.8rem}
+.devotional .ref{color:var(--gold-light);font-weight:700}
+
+.msg{background:#fff;border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;transition:.25s}
+.msg:hover{transform:translateY(-5px)}
+.msg .thumb{height:160px;background:linear-gradient(135deg,#1a3a7a,#0b1c3d);display:grid;place-items:center;color:var(--gold-light);font-size:2.2rem}
+.msg .body{padding:1.3rem}
+.msg h4{color:var(--navy);margin-bottom:.4rem}
+.msg .meta{font-size:.78rem;color:var(--gold);font-weight:700;text-transform:uppercase}
+.msg p{font-size:.88rem;color:var(--muted);margin:.6rem 0 1rem}
+.msg .btn{padding:.5rem 1rem;font-size:.82rem}
+
+.live-wrap{display:grid;grid-template-columns:1.4fr 1fr;gap:1.6rem;align-items:center}
+.video-frame{position:relative;padding-top:56.25%;border-radius:var(--radius);overflow:hidden;background:#000}
+.video-frame iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.live-badge{display:inline-flex;align-items:center;gap:.5rem;background:#e11d2e;color:#fff;padding:.35rem .9rem;border-radius:999px;font-size:.75rem;font-weight:800;text-transform:uppercase}
+.live-dot{width:9px;height:9px;border-radius:50%;background:#fff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.live-info h3{color:var(--navy);font-size:1.5rem;margin:.8rem 0}
+.live-info p{color:var(--muted);margin-bottom:1.2rem}
+
+.give{background:linear-gradient(135deg,#12295c,#0b1c3d);color:#fff}
+.give .section-head h2{color:#fff}
+.give .section-head p{color:#c3cfe6}
+.give-card{background:rgba(255,255,255,.06);border:1px solid rgba(230,198,92,.3);border-radius:var(--radius);padding:1.6rem;text-align:center}
+.give-card h4{color:var(--gold-light);margin-bottom:.5rem}
+.give-card .acct{font-size:1.15rem;font-weight:800;color:#fff;margin:.4rem 0}
+.give-card .bank{font-size:.85rem;color:#c3cfe6}
+.copy-btn{margin-top:.9rem;font-size:.78rem;padding:.45rem 1rem;background:var(--gold);color:#20180a;border:none;border-radius:999px;font-weight:700;cursor:pointer}
+.copy-btn:hover{background:var(--gold-light)}
+.give-note{text-align:center;margin-top:1.8rem;color:#c3cfe6;font-size:.88rem;max-width:700px;margin:1.8rem auto 0}
+.give-note strong{color:var(--gold-light)}
+
+.contact-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:1.6rem}
+.contact-info{background:#fff;border-radius:var(--radius);padding:1.8rem;box-shadow:var(--shadow)}
+.contact-info h3{color:var(--navy);margin-bottom:1rem}
+.contact-item{display:flex;gap:.9rem;margin-bottom:1.1rem;align-items:flex-start}
+.contact-item .ic{width:40px;height:40px;border-radius:10px;background:var(--cream);display:grid;place-items:center;color:var(--gold);flex:none}
+.contact-item b{display:block;color:var(--navy);font-size:.9rem}
+.contact-item span{font-size:.88rem;color:var(--muted)}
+form{background:#fff;border-radius:var(--radius);padding:1.8rem;box-shadow:var(--shadow)}
+form h3{color:var(--navy);margin-bottom:1.1rem}
+.field{margin-bottom:1rem}
+.field label{display:block;font-size:.82rem;font-weight:700;color:var(--navy);margin-bottom:.35rem}
+.field label span{color:#e11d2e}
+.field input,.field select,.field textarea{width:100%;padding:.75rem .9rem;border:1.5px solid #e2ddd2;border-radius:10px;font-family:inherit;font-size:.92rem;background:#fdfcf9;transition:.2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);background:#fff}
+.field textarea{min-height:120px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-msg{display:none;margin-top:1rem;padding:.9rem 1rem;border-radius:10px;font-size:.88rem;font-weight:600}
+.form-msg.show{display:block}
+.form-msg.success{background:#e8f7ee;color:#1b6b46}
+.form-msg.error{background:#fde8e8;color:#b91c1c}
+
+footer{background:var(--navy);color:#b9c5dd;padding:3rem 1.2rem 1.5rem;font-size:.9rem}
+.foot-grid{max-width:1150px;margin:auto;display:grid;gap:2rem;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+footer h4{color:var(--gold-light);margin-bottom:.9rem}
+footer ul{list-style:none}
+footer li{margin-bottom:.5rem}
+footer a{cursor:pointer}
+.socials{display:flex;gap:.6rem;margin-top:.8rem}
+.socials a{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center}
+.foot-bottom{max-width:1150px;margin:2rem auto 0;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);text-align:center;font-size:.8rem;color:#8895b0}
+
+.float-social{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:.7rem;z-index:999}
+.float-btn{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:.2s}
+.float-btn:hover{transform:translateY(-4px) scale(1.06)}
+.float-btn.whatsapp{background:#25D366}
+.float-btn.telegram{background:#229ED9}
+
+@media(max-width:900px){
+  .live-wrap,.contact-grid{grid-template-columns:1fr}
+  nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:.8rem;box-shadow:var(--shadow);z-index:50}
+  nav ul.open{display:flex}
+  nav a{display:block;width:100%;padding:.7rem}
+  .hamburger{display:block}
+}
+@media(max-width:560px){.form-row{grid-template-columns:1fr}.float-btn{width:50px;height:50px}}
+</style>
 </head>
 <body>
 
@@ -17,48 +188,321 @@
 
 <header>
   <div class="nav">
-    <a href="index.html" class="brand"><div class="logo">TW</div><div class="brand-text"><b>True Worshippers Evangelical Assembly</b><span>International</span></div></a>
+    <a class="brand" onclick="go('home')">
+      <div class="logo">TW</div>
+      <div class="brand-text"><b>TWEA Online Family</b><span>True Worshippers Evangelical Assembly Inc.</span></div>
+    </a>
     <button class="hamburger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
     <nav>
       <ul id="menu">
-        <li><a href="index.html">Home</a></li>
-        <li><a href="vision.html">Vision</a></li>
-        <li><a href="services.html">Services</a></li>
-        <li><a href="ministers.html">Ministers</a></li>
-        <li><a href="devotional.html">Devotional</a></li>
-        <li><a href="messages.html">Messages</a></li>
-        <li><a href="live.html" class="active">Live</a></li>
-        <li><a href="give.html">Give</a></li>
-        <li><a href="contact.html" class="btn btn-gold" style="margin-left:.4rem">Prayer</a></li>
+        <li><a onclick="go('home')" id="n-home" class="active">Home</a></li>
+        <li><a onclick="go('vision')" id="n-vision">Vision</a></li>
+        <li><a onclick="go('services')" id="n-services">Services</a></li>
+        <li><a onclick="go('ministers')" id="n-ministers">Ministers</a></li>
+        <li><a onclick="go('devotional')" id="n-devotional">Devotional</a></li>
+        <li><a onclick="go('messages')" id="n-messages">Messages</a></li>
+        <li><a onclick="go('live')" id="n-live">Live</a></li>
+        <li><a onclick="go('give')" id="n-give">Give</a></li>
+        <li><a onclick="go('membership')" id="n-membership">Membership</a></li>
+        <li><a onclick="go('contact')" class="btn btn-gold" style="margin-left:.4rem">Prayer</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<div class="page-hero"><h1>YouTube Live</h1><p>Worship with us live from anywhere in the world.</p></div>
-
-<section>
-  <div class="container">
-    <div class="live-wrap">
-      <div class="video-frame">
-        <iframe src="https://www.youtube.com/embed/mIuJFIXkT2Y" title="True Worshippers Evangelical Assembly Live" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
-      </div>
-      <div class="live-info">
-        <span class="live-badge"><span class="live-dot"></span> Latest Live Stream</span>
-        <h3>Live on Humble Radio TV</h3>
-        <p>Join our online congregation for live worship, the Word, and prayer. Subscribe to our channel and turn on notifications so you never miss a service.</p>
-        <a href="https://www.youtube.com/@Tweaonlinefamily" target="_blank" rel="noopener" class="btn btn-gold">▶ Subscribe on YouTube</a>
-        <a href="contact.html" class="btn btn-outline" style="margin-left:.5rem">Request Prayer</a>
+<!-- HOME -->
+<div class="page active" id="p-home">
+  <section class="hero">
+    <div>
+      <span class="hero-tag">Welcome to the Family of Faith</span>
+      <h1>True Worshippers <em>Evangelical Assembly</em> International</h1>
+      <p>Raising true worshippers who worship God in spirit and in truth, empowered by the Word, transformed by prayer, and sent to the nations.</p>
+      <div class="hero-actions">
+        <a onclick="go('live')" class="btn btn-gold">▶ Watch Live Service</a>
+        <a onclick="go('vision')" class="btn btn-outline" style="color:#fff;border-color:#fff">Our Vision &amp; Mission</a>
+        <a onclick="go('give')" class="btn btn-navy">Give Online</a>
       </div>
     </div>
-    <div style="text-align:center;margin-top:2rem">
-      <a href="https://www.youtube.com/live/mIuJFIXkT2Y?si=Ep6BZH0oNI7SP5P2" target="_blank" rel="noopener" class="btn btn-navy">▶ Watch on YouTube</a>
-      <a href="https://www.youtube.com/@Tweaonlinefamily" target="_blank" rel="noopener" class="btn btn-outline" style="margin-left:.5rem">Visit Our Channel</a>
+  </section>
+  <section class="alt">
+    <div class="container">
+      <div class="section-head"><div class="eyebrow">Welcome Home</div><h2>Explore Our Church</h2></div>
+      <div class="grid g3">
+        <div class="card" onclick="go('vision')"><div class="icon">🌍</div><h3>Vision &amp; Mission</h3><p>Discover the God-given purpose that drives everything we do.</p></div>
+        <div class="card" onclick="go('services')"><div class="icon">⏰</div><h3>Worship Hours</h3><p>See our weekly service and worship times.</p></div>
+        <div class="card" onclick="go('ministers')"><div class="icon">👥</div><h3>Our Ministers</h3><p>Meet the pastors and leaders serving our congregation.</p></div>
+        <div class="card" onclick="go('devotional')"><div class="icon">📖</div><h3>Devotional</h3><p>Read today's word to strengthen your walk with God.</p></div>
+        <div class="card" onclick="go('messages')"><div class="icon">🎙️</div><h3>Messages</h3><p>Listen to recent sermons and teachings.</p></div>
+        <div class="card" onclick="go('membership')"><div class="icon">🤝</div><h3>Membership</h3><p>Register and join the TWEA Online Family.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- VISION -->
+<div class="page" id="p-vision">
+  <div class="page-hero"><h1>Our Vision &amp; Mission</h1><p>TWEA Online Family — True Worshippers Evangelical Assembly Inc.</p></div>
+  <section class="alt">
+    <div class="container">
+      <div class="vm">
+        <div class="vm-card vision">
+          <h3>🌍 Vision Statement</h3>
+          <p>To raise a generation of true worshippers who know God, live by His Word, demonstrate the character of Christ, and influence the world through the power of the Gospel. We envision a global family of believers united in faith, growing in spiritual maturity, walking in divine purpose, and becoming agents of transformation in their homes, communities, and nations.</p>
+        </div>
+        <div class="vm-card mission">
+          <h3>✝️ Mission Statement</h3>
+          <p>Our mission is to preach the undiluted Gospel of Jesus Christ, teach the Word of God, nurture spiritual growth, and equip believers to fulfil their God-given purpose. We are committed to raising true worshippers, promoting love and unity, building strong believers through prayer and sound biblical teaching, empowering destinies, and using digital platforms to spread the Gospel across nations.</p>
+        </div>
+      </div>
+      <div class="motto">
+        <h3>Our Motto</h3>
+        <p>"Raising True Worshippers, Transforming Lives, and Reaching the World for Christ."</p>
+        <div class="scripture"><strong>Our Scripture Foundation:</strong><br>John 4:23–24; Matthew 28:19–20; Ephesians 4:12–13; Habakkuk 2:14</div>
+        <div class="family">One Family. One Faith. One Mission. Christ at the Centre.</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- SERVICES -->
+<div class="page" id="p-services">
+  <div class="page-hero"><h1>Worship Hours &amp; Service Times</h1><p>Come as you are — there is a place for you.</p></div>
+  <section>
+    <div class="container">
+      <div class="times">
+        <div class="time"><div class="day">Sunday School</div><div class="hour">8:00 AM</div><div class="desc">Bible teaching for all ages</div></div>
+        <div class="time"><div class="day">Sunday Worship</div><div class="hour">9:00 AM</div><div class="desc">Praise, worship &amp; the Word</div></div>
+        <div class="time"><div class="day">Bible Study</div><div class="hour">Wed · 6:00 PM</div><div class="desc">Growing deeper in the Word</div></div>
+        <div class="time"><div class="day">Prayer Meeting</div><div class="hour">Fri · 6:30 PM</div><div class="desc">Corporate prayer</div></div>
+        <div class="time"><div class="day">Worship Hour</div><div class="hour">Sat · 5:00 PM</div><div class="desc">Praise &amp; worship</div></div>
+        <div class="time"><div class="day">Night Vigil</div><div class="hour">Last Fri · 10 PM</div><div class="desc">All-night prayer</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- MINISTERS -->
+<div class="page" id="p-ministers">
+  <div class="page-hero"><h1>Our Ministers</h1><p>Servants of God who lead with love and the Word.</p></div>
+  <section>
+    <div class="container">
+      <div class="grid g4">
+        <div class="minister"><div class="photo">PA</div><div class="info"><h4>Pastor [Name]</h4><div class="role">Senior Pastor</div><p>Passionate about true worship and discipleship.</p></div></div>
+        <div class="minister"><div class="photo">PA</div><div class="info"><h4>Pastor [Name]</h4><div class="role">Associate Pastor</div><p>Oversees pastoral care and counseling.</p></div></div>
+        <div class="minister"><div class="photo">WO</div><div class="info"><h4>Minister [Name]</h4><div class="role">Worship Leader</div><p>Leads the worship team into God's presence.</p></div></div>
+        <div class="minister"><div class="photo">YO</div><div class="info"><h4>Minister [Name]</h4><div class="role">Youth Pastor</div><p>Discipling the next generation.</p></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- DEVOTIONAL -->
+<div class="page" id="p-devotional">
+  <div class="page-hero"><h1>Devotional</h1><p>A word to strengthen your walk with God today.</p></div>
+  <section>
+    <div class="container">
+      <div class="devotional">
+        <div class="date">📖 Today's Devotional · [Date]</div>
+        <h3>EXPECTING GREATER MANIFESTATIONS OF GOD'S GRACE</h3>
+        <div class="verse">"And God is able to make all grace abound toward you, that you, always having all sufficiency in all things, may have an abundance for every good work." — 2 Corinthians 9:8</div>
+        <p>Grace is God's unmerited favour — His divine enablement that meets us where we are and empowers us to become who He has called us to be. But grace is not static. It flows, grows, and manifests in ever-increasing measure for those who walk with God.</p>
+        <p>As we journey through this season, we are called to live with an attitude of holy expectation. God has promised that His grace will abound toward us — not just enough to survive, but enough to thrive, enough to overcome, enough to bless others.</p>
+        <p>Do not be limited by what you see. Expect greater manifestations of His grace in your family, your finances, your health, your ministry, and every area of your life. Grace will meet you at the point of your obedience.</p>
+        <p><strong>Prayer:</strong> Father, I thank You for Your abundant grace. I receive a fresh outpouring of Your grace over my life, my family, and my purpose. Let Your grace manifest in greater measure, and let my life be a testimony of Your goodness. In Jesus' name, Amen.</p>
+        <div class="ref">— 2 Corinthians 9:8 (NKJV)</div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- MESSAGES -->
+<div class="page" id="p-messages">
+  <div class="page-hero"><h1>Recent Messages</h1><p>Sermons to help you grow in faith.</p></div>
+  <section>
+    <div class="container">
+      <div class="grid g3">
+        <div class="msg"><div class="thumb">🎙️</div><div class="body"><div class="meta">Sunday Sermon</div><h4>The Power of True Worship</h4><p>Discover how genuine worship unlocks God's presence.</p><a class="btn btn-navy">Listen</a></div></div>
+        <div class="msg"><div class="thumb">📖</div><div class="body"><div class="meta">Bible Study</div><h4>Walking in the Spirit</h4><p>Living a Spirit-led life in a noisy world.</p><a class="btn btn-navy">Listen</a></div></div>
+        <div class="msg"><div class="thumb">🔥</div><div class="body"><div class="meta">Prayer Meeting</div><h4>Fire on the Altar</h4><p>Keep the fire of prayer burning.</p><a class="btn btn-navy">Listen</a></div></div>
+        <div class="msg"><div class="thumb">🕊️</div><div class="body"><div class="meta">Sunday School</div><h4>The Fruit of the Spirit</h4><p>The evidence of the Spirit's work.</p><a class="btn btn-navy">Listen</a></div></div>
+        <div class="msg"><div class="thumb">👑</div><div class="body"><div class="meta">Series</div><h4>Kingdom Mindset</h4><p>Shifting to Kingdom priorities.</p><a class="btn btn-navy">Listen</a></div></div>
+        <div class="msg"><div class="thumb">❤️</div><div class="body"><div class="meta">Sunday Sermon</div><h4>Love That Never Fails</h4><p>God's love is constant and faithful.</p><a class="btn btn-navy">Listen</a></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- LIVE -->
+<div class="page" id="p-live">
+  <div class="page-hero"><h1>YouTube Live</h1><p>Worship with us live from anywhere in the world.</p></div>
+  <section>
+    <div class="container">
+      <div class="live-wrap">
+        <div class="video-frame">
+          <iframe src="https://www.youtube.com/embed/mIuJFIXkT2Y" title="Live Service" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>
+        </div>
+        <div class="live-info">
+          <span class="live-badge"><span class="live-dot"></span> Latest Live Stream</span>
+          <h3>Live on Humble Radio TV</h3>
+          <p>Join our online congregation for live worship, the Word, and prayer. Subscribe so you never miss a service.</p>
+          <a href="https://www.youtube.com/@Tweaonlinefamily" target="_blank" rel="noopener" class="btn btn-gold">▶ Subscribe on YouTube</a>
+          <a onclick="go('contact')" class="btn btn-outline" style="margin-left:.5rem">Request Prayer</a>
+        </div>
+      </div>
+      <div style="text-align:center;margin-top:2rem">
+        <a href="https://www.youtube.com/live/mIuJFIXkT2Y?si=Ep6BZH0oNI7SP5P2" target="_blank" rel="noopener" class="btn btn-navy">▶ Watch on YouTube</a>
+        <a href="https://www.youtube.com/@Tweaonlinefamily" target="_blank" rel="noopener" class="btn btn-outline" style="margin-left:.5rem">Visit Our Channel</a>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- GIVE -->
+<div class="page" id="p-give">
+  <section class="give">
+    <div class="container">
+      <div class="section-head">
+        <div class="eyebrow">Partner With Us</div>
+        <h2>Give &amp; Support the Ministry</h2>
+        <p>"God loves a cheerful giver." — 2 Corinthians 9:7</p>
+      </div>
+      <div class="grid g3">
+        <div class="give-card" style="border-color:var(--gold);background:rgba(230,198,92,.12)">
+          <h4>💳 Donate Online (Flutterwave)</h4>
+          <div class="acct" style="font-size:1rem">Secure Online Giving</div>
+          <div class="bank">Give Once or Monthly · Card, Bank, Mobile Money</div>
+          <a href="https://flutterwave.com/donate/l6hwq0gpjibb" target="_blank" rel="noopener" class="btn btn-gold" style="margin-top:.9rem;display:inline-block">Donate Now →</a>
+        </div>
+        <div class="give-card">
+          <h4>🏦 Bank Transfer</h4>
+          <div class="acct">9844743527</div>
+          <div class="bank">Flutterwave MFB · TRUE WORSHIPPERS EVANGELICAL ASSEMBLY INC</div>
+          <button class="copy-btn" onclick="copyText('9844743527',this)">Copy Account Number</button>
+        </div>
+        <div class="give-card">
+          <h4>📞 Giving Enquiries</h4>
+          <div class="acct" style="font-size:1rem">+234 907 561 4558</div>
+          <div class="bank">Call or WhatsApp for giving support</div>
+          <a href="https://wa.me/2349075614558" target="_blank" rel="noopener" class="btn btn-gold" style="margin-top:.9rem;display:inline-block">Chat on WhatsApp</a>
+        </div>
+      </div>
+      <p class="give-note"><strong>Be blessed as you honour God with your substance.</strong><br>Every seed sown is an investment into the Kingdom of God. May the Lord bless you abundantly.</p>
+    </div>
+  </section>
+</div>
+
+<!-- MEMBERSHIP -->
+<div class="page" id="p-membership">
+  <div class="page-hero"><h1>Membership Registration</h1><p>Join the TWEA Online Family — One Family. One Faith. One Mission.</p></div>
+  <section>
+    <div class="container" style="max-width:700px">
+      <form id="memberForm">
+        <h3>Register as a Member</h3>
+        <p style="color:var(--muted);font-size:.9rem;margin-bottom:1.5rem">Fill out the form below to join our family. All fields marked * are required.</p>
+        <div class="form-row">
+          <div class="field"><label>Full Name <span>*</span></label><input type="text" id="full_name" required placeholder="e.g. John Doe"></div>
+          <div class="field"><label>Phone Number <span>*</span></label><input type="tel" id="phone" required placeholder="e.g. 08012345678"></div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Email Address</label><input type="email" id="email" placeholder="e.g. john@example.com"></div>
+          <div class="field">
+            <label>Gender</label>
+            <select id="gender">
+              <option value="">-- Select --</option>
+              <option>Male</option>
+              <option>Female</option>
+              <option>Prefer not to say</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="field"><label>Occupation</label><input type="text" id="occupation" placeholder="e.g. Teacher, Student, Business"></div>
+          <div class="field"><label>Address / Location</label><input type="text" id="address" placeholder="City / Area"></div>
+        </div>
+        <div class="field"><label>Prayer Request (optional)</label><textarea id="prayer_request" placeholder="Share anything you'd like us to pray about..."></textarea></div>
+        <button type="submit" class="btn btn-gold" id="submitBtn" style="width:100%">Register Now</button>
+        <div class="form-msg" id="formMsg"></div>
+      </form>
+    </div>
+  </section>
+</div>
+
+<!-- CONTACT -->
+<div class="page" id="p-contact">
+  <div class="page-hero"><h1>Prayer &amp; Counseling</h1><p>We would love to pray with you.</p></div>
+  <section>
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-info">
+          <h3>Contact Us</h3>
+          <div class="contact-item"><div class="ic">📍</div><div><b>Address</b><span>Your Church Address, City, Country</span></div></div>
+          <div class="contact-item"><div class="ic">📞</div><div><b>Phone (Main)</b><span><a href="tel:08037132467">08037132467</a></span></div></div>
+          <div class="contact-item"><div class="ic">📞</div><div><b>Phone (Alt 1)</b><span><a href="tel:09075614558">09075614558</a></span></div></div>
+          <div class="contact-item"><div class="ic">📞</div><div><b>Phone (Alt 2)</b><span><a href="tel:08103256020">08103256020</a></span></div></div>
+          <div class="contact-item"><div class="ic">💬</div><div><b>WhatsApp Group</b><span><a href="https://chat.whatsapp.com/CplxxsPstHxCmsAAf8k0x4" target="_blank" rel="noopener">Join our community</a></span></div></div>
+          <div class="contact-item"><div class="ic">✈️</div><div><b>Telegram</b><span><a href="https://t.me/tweaministries" target="_blank" rel="noopener">t.me/tweaministries</a></span></div></div>
+          <div class="contact-item"><div class="ic">✉️</div><div><b>Email</b><span>prayer@trueworshippers.org</span></div></div>
+          <div class="contact-item"><div class="ic">🕊️</div><div><b>Office Hours</b><span>Mon – Fri, 9:00 AM – 5:00 PM</span></div></div>
+        </div>
+        <form id="prayerForm">
+          <h3>Submit a Prayer Request or Book Counseling</h3>
+          <div class="form-row">
+            <div class="field"><label>Full Name</label><input type="text" required placeholder="Your name"></div>
+            <div class="field"><label>Email or Phone</label><input type="text" required placeholder="How we can reach you"></div>
+          </div>
+          <div class="field">
+            <label>Request Type</label>
+            <select required>
+              <option value="">-- Select --</option>
+              <option>Prayer Request</option>
+              <option>Counseling Appointment</option>
+              <option>Testimony</option>
+              <option>General Inquiry</option>
+            </select>
+          </div>
+          <div class="field"><label>Your Message</label><textarea required placeholder="Share your prayer request..."></textarea></div>
+          <button type="submit" class="btn btn-gold">Send Request</button>
+          <div class="form-msg" id="formMsgPrayer">✓ Thank you! Your request has been received. We will be praying for you.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <h4>TWEA Online Family</h4>
+      <p>Raising true worshippers in spirit and in truth across the nations.</p>
+      <div class="socials">
+        <a href="https://www.youtube.com/@Tweaonlinefamily" target="_blank" rel="noopener" title="YouTube">▶</a>
+        <a href="https://chat.whatsapp.com/CplxxsPstHxCmsAAf8k0x4" target="_blank" rel="noopener" title="WhatsApp">✆</a>
+        <a href="https://t.me/tweaministries" target="_blank" rel="noopener" title="Telegram">✈</a>
+      </div>
+    </div>
+    <div>
+      <h4>Quick Links</h4>
+      <ul>
+        <li><a onclick="go('vision')">Vision &amp; Mission</a></li>
+        <li><a onclick="go('services')">Worship Hours</a></li>
+        <li><a onclick="go('messages')">Messages</a></li>
+        <li><a onclick="go('give')">Give</a></li>
+        <li><a onclick="go('membership')">Membership</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4>Contact</h4>
+      <ul>
+        <li>📍 Your Church Address, City</li>
+        <li>📞 <a href="tel:08037132467">08037132467</a></li>
+        <li>📞 <a href="tel:09075614558">09075614558</a></li>
+        <li>📞 <a href="tel:08103256020">08103256020</a></li>
+        <li>✉️ info@trueworshippers.org</li>
+      </ul>
     </div>
   </div>
-</section>
-
-<footer><div class="foot-bottom">© <span id="yr"></span> True Worshippers Evangelical Assembly International.</div></footer>
+  <div class="foot-bottom">© <span id="yr"></span> True Worshippers Evangelical Assembly International. All rights reserved.</div>
+</footer>
 
 <div class="float-social">
   <a href="https://chat.whatsapp.com/CplxxsPstHxCmsAAf8k0x4" target="_blank" rel="noopener" class="float-btn whatsapp" title="Join our WhatsApp Group">
@@ -69,6 +513,92 @@
   </a>
 </div>
 
-<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+function go(id){
+  document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
+  document.getElementById('p-' + id).classList.add('active');
+  document.querySelectorAll('nav a').forEach(function(a){a.classList.remove('active');});
+  var nav = document.getElementById('n-' + id);
+  if(nav) nav.classList.add('active');
+  document.getElementById('menu').classList.remove('open');
+  window.scrollTo(0,0);
+}
+
+function copyText(t,btn){
+  navigator.clipboard.writeText(t).then(function(){
+    var old = btn.textContent;
+    btn.textContent = '✓ Copied!';
+    setTimeout(function(){btn.textContent = old;},1600);
+  });
+}
+
+// PRAYER FORM
+var pf = document.getElementById('prayerForm');
+if(pf){
+  pf.addEventListener('submit',function(e){
+    e.preventDefault();
+    var m = document.getElementById('formMsgPrayer');
+    m.className = 'form-msg success show';
+    this.reset();
+  });
+}
+
+// SUPABASE MEMBERSHIP
+var SUPABASE_URL = "https://oganpfzqowumhtswmylt.supabase.co";
+var SUPABASE_KEY = "sb_publishable_uHcl9Mk7ZaVfvrBAhAOODg_kJaiCGVR";
+var sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+var memberForm = document.getElementById('memberForm');
+if(memberForm){
+  memberForm.addEventListener('submit', async function(e){
+    e.preventDefault();
+    var msg = document.getElementById('formMsg');
+    var btn = document.getElementById('submitBtn');
+
+    var payload = {
+      full_name: document.getElementById('full_name').value.trim(),
+      phone: document.getElementById('phone').value.trim(),
+      email: document.getElementById('email').value.trim() || null,
+      gender: document.getElementById('gender').value || null,
+      occupation: document.getElementById('occupation').value.trim() || null,
+      address: document.getElementById('address').value.trim() || null,
+      prayer_request: document.getElementById('prayer_request').value.trim() || null
+    };
+
+    if(!payload.full_name || !payload.phone){
+      msg.className = 'form-msg error show';
+      msg.textContent = 'Please fill in your Full Name and Phone Number.';
+      return;
+    }
+
+    btn.disabled = true;
+    btn.textContent = 'Submitting...';
+    msg.className = 'form-msg';
+
+    try{
+      var res = await sb.from('members').insert([payload]);
+      if(res.error){
+        msg.className = 'form-msg error show';
+        msg.textContent = 'Error: ' + res.error.message;
+        console.error(res.error);
+      } else {
+        msg.className = 'form-msg success show';
+        msg.textContent = '✓ Registration successful! Welcome to the TWEA Online Family. We will contact you soon.';
+        memberForm.reset();
+      }
+    } catch(err){
+      msg.className = 'form-msg error show';
+      msg.textContent = 'Connection error. Please check your internet and try again.';
+      console.error(err);
+    }
+
+    btn.disabled = false;
+    btn.textContent = 'Register Now';
+  });
+}
+</script>
 </body>
 </html>
