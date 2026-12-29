@@ -4,7 +4,60 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Devotional | True Worshippers Evangelical Assembly Int'l</title>
-<link rel="stylesheet" href="style.css">
+<style>
+:root{--navy:#0b1c3d;--navy-light:#12295c;--gold:#c9a227;--gold-light:#e6c65c;--cream:#f7f4ee;--text:#1d2433;--muted:#5a6478;--radius:14px;--shadow:0 8px 30px rgba(11,28,61,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--cream);line-height:1.65}
+a{color:inherit;text-decoration:none}
+
+.topbar{background:var(--navy);color:#cfd8ea;font-size:.82rem;padding:.45rem 1.2rem;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;justify-content:center;text-align:center}
+.topbar strong{color:var(--gold-light)}
+
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid #e7e2d8}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.2rem;gap:1rem;position:relative}
+.brand{display:flex;align-items:center;gap:.7rem}
+.logo{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--navy),var(--navy-light));color:var(--gold-light);display:grid;place-items:center;font-weight:800;border:2px solid var(--gold);flex:none}
+.brand-text b{display:block;font-size:.95rem;line-height:1.15;color:var(--navy)}
+.brand-text span{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+nav ul{list-style:none;display:flex;gap:.2rem;align-items:center;flex-wrap:wrap}
+nav a{padding:.5rem .72rem;border-radius:8px;font-size:.88rem;font-weight:600;color:var(--navy);transition:.2s;cursor:pointer}
+nav a:hover,nav a.active{background:var(--cream);color:var(--gold)}
+.btn{display:inline-block;padding:.65rem 1.25rem;border-radius:999px;font-weight:700;font-size:.9rem;cursor:pointer;border:none;transition:.25s;text-align:center}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#20180a}
+.hamburger{display:none;background:none;border:none;font-size:1.6rem;color:var(--navy);cursor:pointer}
+
+.page-hero{background:linear-gradient(rgba(8,20,45,.82),rgba(8,20,45,.88)),url('https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1600&q=80') center/cover;color:#fff;text-align:center;padding:4rem 1.2rem}
+.page-hero h1{font-size:clamp(1.7rem,4.5vw,2.8rem);font-weight:800}
+.page-hero p{color:#cfd8ea;max-width:640px;margin:.8rem auto 0}
+
+section{padding:4.5rem 1.2rem}
+.container{max-width:1150px;margin:auto}
+
+.devotional{background:linear-gradient(135deg,#0b1c3d,#16336b);color:#fff;border-radius:var(--radius);padding:2.5rem;box-shadow:var(--shadow)}
+.devotional .date{color:var(--gold-light);font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
+.devotional h3{font-size:clamp(1.3rem,3vw,1.9rem);margin:.6rem 0 1rem;color:#fff}
+.devotional .verse{font-style:italic;border-left:3px solid var(--gold);padding-left:1rem;color:#dbe2f0;margin-bottom:1rem}
+.devotional p{color:#c9d4e8;margin-bottom:.8rem}
+.devotional .ref{color:var(--gold-light);font-weight:700}
+
+footer{background:var(--navy);color:#b9c5dd;padding:3rem 1.2rem 1.5rem;font-size:.9rem}
+.foot-bottom{max-width:1150px;margin:2rem auto 0;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);text-align:center;font-size:.8rem;color:#8895b0}
+
+.float-social{position:fixed;right:18px;bottom:18px;display:flex;flex-direction:column;gap:.7rem;z-index:999}
+.float-btn{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;color:#fff;box-shadow:0 6px 18px rgba(0,0,0,.25);transition:.2s}
+.float-btn:hover{transform:translateY(-4px) scale(1.06)}
+.float-btn.whatsapp{background:#25D366}
+.float-btn.telegram{background:#229ED9}
+
+@media(max-width:900px){
+  nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:.8rem;box-shadow:var(--shadow);z-index:50}
+  nav ul.open{display:flex}
+  nav a{display:block;width:100%;padding:.7rem}
+  .hamburger{display:block}
+}
+@media(max-width:560px){.float-btn{width:50px;height:50px}}
+</style>
 </head>
 <body>
 
@@ -17,7 +70,10 @@
 
 <header>
   <div class="nav">
-    <a href="index.html" class="brand"><div class="logo">TW</div><div class="brand-text"><b>True Worshippers Evangelical Assembly</b><span>International</span></div></a>
+    <a href="index.html" class="brand">
+      <div class="logo">TW</div>
+      <div class="brand-text"><b>True Worshippers Evangelical Assembly</b><span>International</span></div>
+    </a>
     <button class="hamburger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
     <nav>
       <ul id="menu">
@@ -35,23 +91,29 @@
   </div>
 </header>
 
-<div class="page-hero"><h1>Devotional</h1><p>A word to strengthen your walk with God today.</p></div>
+<div class="page-hero">
+  <h1>Devotional</h1>
+  <p>A word to strengthen your walk with God today.</p>
+</div>
 
 <section>
   <div class="container">
     <div class="devotional">
       <div class="date">📖 Today's Devotional · [Date]</div>
-      <h3>Worship in Spirit and in Truth</h3>
-      <div class="verse">"But the hour is coming, and now is, when the true worshippers will worship the Father in spirit and truth; for the Father is seeking such to worship Him."</div>
-      <p>True worship is not merely a song on our lips; it is a life surrendered to God. It begins in the heart — a heart that acknowledges God's greatness, His holiness, and His love. When we worship in spirit, our innermost being is engaged; when we worship in truth, our worship is grounded in who God truly is.</p>
-      <p>Today, pause and ask yourself: Is my worship genuine? Does my life reflect the God I sing about? The Father is still seeking true worshippers — let Him find one in you.</p>
-      <p><strong>Prayer:</strong> Father, teach me to worship You in spirit and in truth. Let my life be a living sacrifice, pleasing to You. In Jesus' name, Amen.</p>
-      <div class="ref">— John 4:23–24 (NKJV)</div>
+      <h3>EXPECTING GREATER MANIFESTATIONS OF GOD'S GRACE</h3>
+      <div class="verse">"And God is able to make all grace abound toward you, that you, always having all sufficiency in all things, may have an abundance for every good work." — 2 Corinthians 9:8</div>
+      <p>Grace is God's unmerited favour — His divine enablement that meets us where we are and empowers us to become who He has called us to be. But grace is not static. It flows, grows, and manifests in ever-increasing measure for those who walk with God.</p>
+      <p>As we journey through this season, we are called to live with an attitude of holy expectation. God has promised that His grace will abound toward us — not just enough to survive, but enough to thrive, enough to overcome, enough to bless others.</p>
+      <p>Do not be limited by what you see. Expect greater manifestations of His grace in your family, your finances, your health, your ministry, and every area of your life. Grace will meet you at the point of your obedience.</p>
+      <p><strong>Prayer:</strong> Father, I thank You for Your abundant grace. I receive a fresh outpouring of Your grace over my life, my family, and my purpose. Let Your grace manifest in greater measure, and let my life be a testimony of Your goodness. In Jesus' name, Amen.</p>
+      <div class="ref">— 2 Corinthians 9:8 (NKJV)</div>
     </div>
   </div>
 </section>
 
-<footer><div class="foot-bottom">© <span id="yr"></span> True Worshippers Evangelical Assembly International.</div></footer>
+<footer>
+  <div class="foot-bottom">© <span id="yr"></span> True Worshippers Evangelical Assembly International. All rights reserved.</div>
+</footer>
 
 <div class="float-social">
   <a href="https://chat.whatsapp.com/CplxxsPstHxCmsAAf8k0x4" target="_blank" rel="noopener" class="float-btn whatsapp" title="Join our WhatsApp Group">
