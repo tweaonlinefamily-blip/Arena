@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Membership Registration | TWEA Online Family</title>
+<style>
+:root{--navy:#0b1c3d;--gold:#c9a227;--gold-light:#e6c65c;--cream:#f7f4ee;--text:#1d2433;--muted:#5a6478;--radius:14px;--shadow:0 8px 30px rgba(11,28,61,.12)}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;color:var(--text);background:var(--cream);line-height:1.65}
+a{color:inherit;text-decoration:none}
+
+.topbar{background:var(--navy);color:#cfd8ea;font-size:.82rem;padding:.45rem 1.2rem;display:flex;flex-wrap:wrap;gap:.6rem 1.6rem;justify-content:center;text-align:center}
+.topbar strong{color:var(--gold-light)}
+
+header{position:sticky;top:0;z-index:100;background:rgba(255,255,255,.96);backdrop-filter:blur(10px);border-bottom:1px solid #e7e2d8}
+.nav{max-width:1200px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:.7rem 1.2rem;gap:1rem;position:relative}
+.brand{display:flex;align-items:center;gap:.7rem}
+.logo{width:46px;height:46px;border-radius:50%;background:linear-gradient(135deg,var(--navy),#12295c);color:var(--gold-light);display:grid;place-items:center;font-weight:800;border:2px solid var(--gold);flex:none}
+.brand-text b{display:block;font-size:.95rem;line-height:1.15;color:var(--navy)}
+.brand-text span{font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;color:var(--muted)}
+nav ul{list-style:none;display:flex;gap:.2rem;align-items:center;flex-wrap:wrap}
+nav a{padding:.5rem .72rem;border-radius:8px;font-size:.88rem;font-weight:600;color:var(--navy);transition:.2s}
+nav a:hover,nav a.active{background:var(--cream);color:var(--gold)}
+.btn{display:inline-block;padding:.65rem 1.25rem;border-radius:999px;font-weight:700;font-size:.9rem;cursor:pointer;border:none;transition:.25s;text-align:center}
+.btn-gold{background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#20180a}
+.btn-gold:hover{transform:translateY(-2px)}
+.hamburger{display:none;background:none;border:none;font-size:1.6rem;color:var(--navy);cursor:pointer}
+
+.page-hero{background:linear-gradient(rgba(8,20,45,.82),rgba(8,20,45,.88)),url('https://images.unsplash.com/photo-1438232992991-995b7058bbb3?auto=format&fit=crop&w=1600&q=80') center/cover;color:#fff;text-align:center;padding:4rem 1.2rem}
+.page-hero h1{font-size:clamp(1.7rem,4.5vw,2.8rem);font-weight:800}
+.page-hero p{color:#cfd8ea;max-width:640px;margin:.8rem auto 0}
+
+section{padding:3rem 1.2rem}
+.container{max-width:700px;margin:auto}
+
+form{background:#fff;border-radius:var(--radius);padding:2rem;box-shadow:var(--shadow)}
+form h3{color:var(--navy);margin-bottom:.3rem;font-size:1.3rem}
+form .sub{color:var(--muted);font-size:.9rem;margin-bottom:1.5rem}
+.field{margin-bottom:1.1rem}
+.field label{display:block;font-size:.82rem;font-weight:700;color:var(--navy);margin-bottom:.35rem}
+.field label span{color:#e11d2e}
+.field input,.field select,.field textarea{width:100%;padding:.8rem .9rem;border:1.5px solid #e2ddd2;border-radius:10px;font-family:inherit;font-size:.92rem;background:#fdfcf9;transition:.2s}
+.field input:focus,.field select:focus,.field textarea:focus{outline:none;border-color:var(--gold);background:#fff}
+.field textarea{min-height:90px;resize:vertical}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.form-msg{display:none;margin-top:1rem;padding:.9rem 1rem;border-radius:10px;font-size:.88rem;font-weight:600}
+.form-msg.show{display:block}
+.form-msg.success{background:#e8f7ee;color:#1b6b46}
+.form-msg.error{background:#fde8e8;color:#b91c1c}
+
+footer{background:var(--navy);color:#b9c5dd;padding:3rem 1.2rem 1.5rem;font-size:.9rem;text-align:center}
+.foot-bottom{max-width:1150px;margin:2rem auto 0;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);font-size:.8rem;color:#8895b0}
+
+@media(max-width:900px){
+  nav ul{display:none;position:absolute;top:100%;left:0;right:0;background:#fff;flex-direction:column;padding:.8rem;box-shadow:var(--shadow);z-index:50}
+  nav ul.open{display:flex}
+  nav a{display:block;width:100%;padding:.7rem}
+  .hamburger{display:block}
+}
+@media(max-width:560px){.form-row{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<div class="topbar">
+  <span>📍 <strong>Headquarters:</strong> Your Church Address, City, Country</span>
+  <span>📞 <strong>Phone:</strong> 08037132467</span>
+  <span>📞 <strong>Alt:</strong> 09075614558</span>
+  <span>📞 <strong>Alt:</strong> 08103256020</span>
+</div>
+
+<header>
+  <div class="nav">
+    <a href="index.html" class="brand">
+      <div class="logo">TW</div>
+      <div class="brand-text"><b>TWEA Online Family</b><span>True Worshippers Evangelical Assembly Inc.</span></div>
+    </a>
+    <button class="hamburger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
+    <nav>
+      <ul id="menu">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="vision.html">Vision</a></li>
+        <li><a href="services.html">Services</a></li>
+        <li><a href="ministers.html">Ministers</a></li>
+        <li><a href="devotional.html">Devotional</a></li>
+        <li><a href="messages.html">Messages</a></li>
+        <li><a href="live.html">Live</a></li>
+        <li><a href="give.html">Give</a></li>
+        <li><a href="contact.html">Prayer</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<div class="page-hero">
+  <h1>Membership Registration</h1>
+  <p>Join the TWEA Online Family — One Family. One Faith. One Mission.</p>
+</div>
+
+<section>
+  <div class="container">
+    <form id="memberForm">
+      <h3>Register as a Member</h3>
+      <p class="sub">Fill out the form below to join our family. All fields marked * are required.</p>
+
+      <div class="form-row">
+        <div class="field">
+          <label>Full Name <span>*</span></label>
+          <input type="text" id="full_name" required placeholder="e.g. John Doe">
+        </div>
+        <div class="field">
+          <label>Phone Number <span>*</span></label>
+          <input type="tel" id="phone" required placeholder="e.g. 08012345678">
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="e.g. john@example.com">
+        </div>
+        <div class="field">
+          <label>Gender</label>
+          <select id="gender">
+            <option value="">-- Select --</option>
+            <option>Male</option>
+            <option>Female</option>
+            <option>Prefer not to say</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="form-row">
+        <div class="field">
+          <label>Occupation</label>
+          <input type="text" id="occupation" placeholder="e.g. Teacher, Student, Business">
+        </div>
+        <div class="field">
+          <label>Address / Location</label>
+          <input type="text" id="address" placeholder="City / Area">
+        </div>
+      </div>
+
+      <div class="field">
+        <label>Prayer Request (optional)</label>
+        <textarea id="prayer_request" placeholder="Share anything you'd like us to pray about..."></textarea>
+      </div>
+
+      <button type="submit" class="btn btn-gold" id="submitBtn" style="width:100%">Register Now</button>
+
+      <div class="form-msg" id="formMsg"></div>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-bottom">© <span id="yr"></span> True Worshippers Evangelical Assembly International. All rights reserved.</div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// ============================================
+// SUPABASE CREDENTIALS
+// ============================================
+const SUPABASE_URL = "https://oganpfzqowumhtswmylt.supabase.co";
+const SUPABASE_KEY = "sb_publishable_uHcl9Mk7ZaVfvrBAhAOODg_kJaiCGVR";
+
+const supabase = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+document.getElementById('yr').textContent = new Date().getFullYear();
+
+const form = document.getElementById('memberForm');
+const msg = document.getElementById('formMsg');
+const btn = document.getElementById('submitBtn');
+
+form.addEventListener('submit', async function(e) {
+  e.preventDefault();
+
+  const payload = {
+    full_name: document.getElementById('full_name').value.trim(),
+    phone: document.getElementById('phone').value.trim(),
+    email: document.getElementById('email').value.trim() || null,
+    gender: document.getElementById('gender').value || null,
+    occupation: document.getElementById('occupation').value.trim() || null,
+    address: document.getElementById('address').value.trim() || null,
+    prayer_request: document.getElementById('prayer_request').value.trim() || null
+  };
+
+  if (!payload.full_name || !payload.phone) {
+    msg.className = 'form-msg error show';
+    msg.textContent = 'Please fill in your Full Name and Phone Number.';
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Submitting...';
+  msg.className = 'form-msg';
+
+  try {
+    const { error } = await supabase.from('members').insert([payload]);
+
+    if (error) {
+      msg.className = 'form-msg error show';
+      msg.textContent = 'Error: ' + error.message;
+      console.error('Supabase error:', error);
+    } else {
+      msg.className = 'form-msg success show';
+      msg.textContent = '✓ Registration successful! Welcome to the TWEA Online Family. We will contact you soon.';
+      form.reset();
+    }
+  } catch (err) {
+    msg.className = 'form-msg error show';
+    msg.textContent = 'Connection error. Please check your internet and try again.';
+    console.error('Unexpected error:', err);
+  }
+
+  btn.disabled = false;
+  btn.textContent = 'Register Now';
+});
+</script>
+</body>
+</html>
