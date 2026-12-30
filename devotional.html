@@ -34,12 +34,27 @@ nav a:hover,nav a.active{background:var(--cream);color:var(--gold)}
 section{padding:4.5rem 1.2rem}
 .container{max-width:1150px;margin:auto}
 
-.devotional{background:linear-gradient(135deg,#0b1c3d,#16336b);color:#fff;border-radius:var(--radius);padding:2.5rem;box-shadow:var(--shadow)}
+.devotional{background:linear-gradient(135deg,#0b1c3d,#16336b);color:#fff;border-radius:var(--radius);padding:2.5rem;box-shadow:var(--shadow);margin-bottom:2rem}
 .devotional .date{color:var(--gold-light);font-size:.8rem;letter-spacing:.15em;text-transform:uppercase;font-weight:700}
 .devotional h3{font-size:clamp(1.3rem,3vw,1.9rem);margin:.6rem 0 1rem;color:#fff}
 .devotional .verse{font-style:italic;border-left:3px solid var(--gold);padding-left:1rem;color:#dbe2f0;margin-bottom:1rem}
 .devotional p{color:#c9d4e8;margin-bottom:.8rem}
 .devotional .ref{color:var(--gold-light);font-weight:700}
+.devotional h4{color:var(--gold-light);margin:1.5rem 0 .7rem;font-size:1.15rem;letter-spacing:.03em}
+.devotional ol{padding-left:1.4rem;color:#c9d4e8}
+.devotional ol li{margin-bottom:.8rem}
+.devotional .quote{font-style:italic;color:#e6c65c;border-left:3px solid var(--gold);padding-left:1rem;margin-top:1.5rem}
+.devotional .series{font-size:.78rem;letter-spacing:.12em;text-transform:uppercase;color:#8895b0;margin-top:2rem}
+
+/* Share button */
+.devotional .dev-actions{display:flex;justify-content:flex-end;margin-top:1.4rem}
+.share-btn{display:inline-flex;align-items:center;gap:.5rem;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:#20180a;border:none;border-radius:999px;padding:.6rem 1.2rem;font-weight:700;font-size:.85rem;cursor:pointer;transition:.25s;box-shadow:0 4px 14px rgba(0,0,0,.2)}
+.share-btn:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.share-btn svg{width:16px;height:16px;fill:currentColor}
+
+/* Toast */
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);background:var(--navy);color:#fff;padding:.75rem 1.3rem;border-radius:999px;font-size:.85rem;font-weight:600;box-shadow:0 8px 24px rgba(0,0,0,.3);opacity:0;pointer-events:none;transition:.3s;z-index:1200;border:1px solid rgba(230,198,92,.4)}
+.toast.show{opacity:1;transform:translate(-50%,0)}
 
 footer{background:var(--navy);color:#b9c5dd;padding:3rem 1.2rem 1.5rem;font-size:.9rem}
 .foot-bottom{max-width:1150px;margin:2rem auto 0;padding-top:1.2rem;border-top:1px solid rgba(255,255,255,.12);text-align:center;font-size:.8rem;color:#8895b0}
@@ -55,6 +70,7 @@ footer{background:var(--navy);color:#b9c5dd;padding:3rem 1.2rem 1.5rem;font-size
   nav ul.open{display:flex}
   nav a{display:block;width:100%;padding:.7rem}
   .hamburger{display:block}
+  .devotional{padding:1.6rem}
 }
 @media(max-width:560px){.float-btn{width:50px;height:50px}}
 </style>
@@ -98,16 +114,172 @@ footer{background:var(--navy);color:#b9c5dd;padding:3rem 1.2rem 1.5rem;font-size
 
 <section>
   <div class="container">
-    <div class="devotional">
-      <div class="date">📖 Today's Devotional · [Date]</div>
-      <h3>EXPECTING GREATER MANIFESTATIONS OF GOD'S GRACE</h3>
-      <div class="verse">"And God is able to make all grace abound toward you, that you, always having all sufficiency in all things, may have an abundance for every good work." — 2 Corinthians 9:8</div>
-      <p>Grace is God's unmerited favour — His divine enablement that meets us where we are and empowers us to become who He has called us to be. But grace is not static. It flows, grows, and manifests in ever-increasing measure for those who walk with God.</p>
-      <p>As we journey through this season, we are called to live with an attitude of holy expectation. God has promised that His grace will abound toward us — not just enough to survive, but enough to thrive, enough to overcome, enough to bless others.</p>
-      <p>Do not be limited by what you see. Expect greater manifestations of His grace in your family, your finances, your health, your ministry, and every area of your life. Grace will meet you at the point of your obedience.</p>
-      <p><strong>Prayer:</strong> Father, I thank You for Your abundant grace. I receive a fresh outpouring of Your grace over my life, my family, and my purpose. Let Your grace manifest in greater measure, and let my life be a testimony of Your goodness. In Jesus' name, Amen.</p>
-      <div class="ref">— 2 Corinthians 9:8 (NKJV)</div>
+
+    <!-- DEVOTIONAL 1 -->
+    <div class="devotional" data-devotional>
+      <div class="date">📖 Wednesday, 30 December 2026 · Sequences of God Daily Devotionals</div>
+      <h3>THE IMPORTANCE OF KNOWING GOD PERSONALLY</h3>
+      <div class="verse"><strong>Bible Reading:</strong> Jeremiah 9:23–24; Philippians 3:8–10.</div>
+      <p>One of the greatest privileges of being a believer is the opportunity to know God personally. Christianity is more than belonging to a religious organisation, attending church services or participating in spiritual activities. At its foundation, Christianity is a relationship with God through Jesus Christ. A person can become familiar with religious practices without developing genuine intimacy with the One whom those practices are meant to honour. This is why spiritual growth must go beyond the accumulation of religious knowledge. Knowing about God is different from knowing God. You can know His promises, study His miracles and understand biblical principles, yet still need a deeper relationship with Him. The Apostle Paul demonstrated this understanding when he expressed his desire to know Christ more intimately. His greatest pursuit was not merely to achieve recognition but to experience a deeper knowledge of the Lord.</p>
+      <p>Knowing God personally requires intentional fellowship, obedience and a consistent commitment to His Word. Every meaningful relationship grows through communication, trust and time spent together. In the same way, your relationship with God develops as you devote yourself to prayer, meditation on Scripture and sensitivity to the Holy Spirit. Prayer should not become merely a platform for presenting requests; it should also be an opportunity to fellowship with your heavenly Father. Through His Word, you discover His character, understand His instructions and develop the wisdom required to live according to His will. The more you know God's character, the more your confidence in Him increases. You will begin to trust Him even when circumstances do not make sense because your faith will be established on who He is rather than what you are presently experiencing.</p>
+      <p>The evidence of knowing God is reflected in the transformation of your life. Genuine intimacy with God should produce humility, love, holiness, patience and obedience. It should influence your decisions, relationships, attitude and priorities. You cannot claim to be growing in the knowledge of God while deliberately resisting His instructions. The purpose of spiritual intimacy is not simply to experience emotional moments during worship but to become increasingly conformed to the character of Christ. Therefore, make knowing God your lifelong pursuit. Do not become satisfied with yesterday's spiritual experiences when there is still room for growth. Develop a consistent relationship with Him, allow His Word to shape your thinking and make His presence the foundation of your daily living.</p>
+
+      <h4>Prophetic Prayer Declarations</h4>
+      <ol>
+        <li>Father, draw me into a deeper and more intimate relationship with You, in Jesus' name. — James 4:8.</li>
+        <li>I receive grace to grow continually in the knowledge of God and His Word. — 2 Peter 3:18.</li>
+        <li>Every spiritual weakness limiting my fellowship with God is overcome by His grace, in Jesus' name. — Ephesians 3:16–19.</li>
+        <li>My heart receives fresh hunger and thirst for the presence of God. — Psalm 42:1.</li>
+        <li>I receive spiritual understanding to recognise God's voice and follow His instructions. — John 10:27.</li>
+        <li>My life shall reflect the character, humility and love of Jesus Christ. — Romans 8:29.</li>
+        <li>I receive grace to remain consistent in prayer, worship and the study of God's Word. — Colossians 4:2.</li>
+        <li>Every distraction drawing my attention away from God loses its influence over my life, in Jesus' name. — Hebrews 12:2.</li>
+        <li>My spiritual understanding is enlightened, and I walk in the reality of God's truth. — Ephesians 1:17–18.</li>
+        <li>I declare that my relationship with God will grow stronger, deeper and more fruitful every day, in Jesus' name. — John 15:5.</li>
+      </ol>
+
+      <p class="quote">"Your greatest spiritual achievement is not how much you know about God, but how deeply your life reflects the reality of knowing Him."</p>
+      <div class="series">Sequences of God Daily Devotionals · TWEA International</div>
+      <div class="dev-actions">
+        <button class="share-btn" onclick="shareDevotional(this)">
+          <svg viewBox="0 0 24 24"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7l7-4.1c.5.5 1.3.8 2.1.8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7l-7 4.1c-.5-.5-1.3-.8-2.1-.8-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.6-.3 2.1-.8l7.1 4.2c-.1.2-.1.4-.1.6 0 1.6 1.3 2.9 2.9 2.9s2.9-1.3 2.9-2.9-1.3-2.9-2.9-2.9z"/></svg>
+          Share
+        </button>
+      </div>
     </div>
+
+    <!-- DEVOTIONAL 2 -->
+    <div class="devotional" data-devotional>
+      <div class="date">📖 Thursday, 31 December 2026 · Sequences of God Daily Devotionals</div>
+      <h3>THE GRACE TO END WELL</h3>
+      <div class="verse"><strong>Bible Reading:</strong> Ecclesiastes 7:8; 2 Timothy 4:7–8.</div>
+      <p>Beginning a journey is important, but having the grace and determination to finish well is even more important. Many people start with enthusiasm, make strong commitments and establish wonderful intentions, but along the way, challenges, distractions and unexpected circumstances weaken their determination. In the Christian journey, it is not enough to demonstrate excitement at the beginning; there must also be consistency, faithfulness and endurance until the end. Ecclesiastes chapter 7 verse 8 teaches that the end of a matter is better than its beginning. This reveals a kingdom principle: God values the process of becoming as much as the excitement of starting. Your spiritual journey must not be measured only by the promises you have made but by your willingness to remain faithful to God through different seasons of life.</p>
+      <p>One of the major requirements for finishing well is the development of spiritual endurance. There will be moments when obedience becomes demanding, prayers seem unanswered and the results of your efforts appear delayed. These experiences can tempt a believer to become discouraged or abandon previously established spiritual commitments. However, maturity requires understanding that temporary difficulties do not necessarily indicate divine rejection. Sometimes, endurance is developed through the very circumstances we would naturally prefer to avoid. The Apostle Paul understood this principle, and even after facing numerous challenges, he remained committed to his assignment. His testimony in Second Timothy chapter 4 demonstrates the importance of maintaining faith and fulfilling one's responsibility. Therefore, do not allow temporary pressure to destroy your commitment to God's purpose. Remain prayerful, preserve your faith and continue doing what is right, even when immediate results are not visible.</p>
+      <p>As this year comes to an end, examine your spiritual journey and identify the areas that require renewed commitment. Perhaps there are prayer disciplines you abandoned, biblical instructions you have neglected or responsibilities you have postponed. Do not carry unnecessary spiritual baggage into another year. Make a conscious decision to correct what needs correction and strengthen what needs development. Finishing well does not mean that every experience throughout the year was perfect; it means that you remain committed to God, learn from your experiences and refuse to surrender your faith. Enter the coming year with a heart that is willing to obey, a mind that is ready to learn and a spirit that is determined to remain faithful. The goal is not simply to see another calendar year but to become a stronger, wiser and more fruitful believer.</p>
+
+      <h4>Prophetic Prayer Declarations</h4>
+      <ol>
+        <li>Father, grant me the grace to remain faithful to You until the end of my journey, in Jesus' name. — Matthew 24:13.</li>
+        <li>Every spirit of discouragement and spiritual weariness operating against my progress is overcome, in Jesus' name. — Isaiah 40:31.</li>
+        <li>I receive strength to complete every assignment committed into my hands according to God's will. — Philippians 1:6.</li>
+        <li>My commitment to prayer, the Word and fellowship with God shall remain strong. — Colossians 4:2.</li>
+        <li>I receive wisdom to correct past mistakes and make better decisions in the coming season. — Proverbs 4:5–7.</li>
+        <li>Every distraction designed to take me away from God's purpose loses its influence over my life, in Jesus' name. — Hebrews 12:1.</li>
+        <li>I receive the discipline and endurance required to fulfil my divine responsibilities. — 1 Corinthians 15:58.</li>
+        <li>My faith shall not fail in seasons of testing, waiting or uncertainty, in Jesus' name. — Luke 22:32.</li>
+        <li>I declare that my life shall produce lasting spiritual fruit for the glory of God. — John 15:16.</li>
+        <li>By the grace of God, I shall finish my race with faith, integrity and a testimony of His faithfulness, in Jesus' name. — 2 Timothy 4:7–8.</li>
+      </ol>
+
+      <p class="quote">"Do not measure your journey by the excitement with which you started, but by the faithfulness with which you continue."</p>
+      <div class="series">Sequences of God Daily Devotionals · TWEA International</div>
+      <div class="dev-actions">
+        <button class="share-btn" onclick="shareDevotional(this)">
+          <svg viewBox="0 0 24 24"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7l7-4.1c.5.5 1.3.8 2.1.8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7l-7 4.1c-.5-.5-1.3-.8-2.1-.8-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.6-.3 2.1-.8l7.1 4.2c-.1.2-.1.4-.1.6 0 1.6 1.3 2.9 2.9 2.9s2.9-1.3 2.9-2.9-1.3-2.9-2.9-2.9z"/></svg>
+          Share
+        </button>
+      </div>
+    </div>
+
+    <!-- DEVOTIONAL 3 -->
+    <div class="devotional" data-devotional>
+      <div class="date">📖 Friday, 1 January 2027 · Sequences of God Daily Devotionals</div>
+      <h3>THE POWER OF DIVINE DIRECTION: ALLOWING GOD TO LEAD YOUR PATH</h3>
+      <div class="verse"><strong>Bible Reading:</strong> Proverbs 3:5–6; Psalm 32:8.</div>
+      <p>One of the greatest advantages a believer can enjoy is divine direction. Life is filled with decisions, opportunities and responsibilities, and the choices we make can significantly influence the direction of our future. However, human understanding is limited, and what appears attractive today may not necessarily be beneficial tomorrow. This is why a believer must learn to depend on God's wisdom rather than making every decision solely on personal feelings or human calculations. Proverbs chapter 3 verses 5–6 teaches us to trust in the Lord with all our hearts and acknowledge Him in all our ways. This instruction reveals that God does not desire to be consulted only when we encounter difficulties; He desires to be involved in every aspect of our lives. Divine direction begins when we recognise that God sees beyond our present circumstances and understands the consequences of every decision before we make it.</p>
+      <p>One important truth about divine direction is that God's leading requires a heart that is willing to listen and obey. Many people desire God to confirm their plans but are not always willing to surrender those plans when His instructions are different. Genuine trust means allowing God to influence your decisions, even when His direction challenges your expectations. Sometimes, God leads through the revelation of His Word, the conviction of the Holy Spirit, godly counsel and circumstances that require spiritual discernment. However, every perceived instruction must be examined in the light of Scripture because God will never contradict His Word. You must therefore develop spiritual sensitivity through consistent prayer, meditation and obedience. Do not rush into major decisions simply because an opportunity appears favourable. Take time to seek God's wisdom, examine your motives and ensure that your choices are consistent with His principles. A believer who values divine direction understands that arriving at the right destination is more important than moving quickly.</p>
+      <p>As you begin this new year, make a deliberate decision to involve God in your plans, relationships, ministry, finances and daily responsibilities. Do not allow pressure from people or the desire to achieve quick results to make you abandon the wisdom of God. There may be opportunities you need to embrace and others you must patiently decline. There may also be seasons when God requires you to wait, learn and prepare before moving forward. Remember that divine direction is not always about receiving immediate answers; sometimes, it is about developing the patience to follow God one step at a time. When God leads, His wisdom provides the foundation for a life of purpose and meaningful progress. Therefore, surrender your ambitions to Him, remain attentive to His Word and trust His leading throughout the year. Your confidence should not rest in knowing everything that lies ahead but in knowing the One who holds your future.</p>
+
+      <h4>Prophetic Prayer Declarations</h4>
+      <ol>
+        <li>Father, order my steps and lead me in the path of Your perfect will throughout this year, in Jesus' name. — Psalm 37:23.</li>
+        <li>I receive spiritual understanding to recognise God's instructions and follow His direction without confusion. — Psalm 32:8.</li>
+        <li>Every decision that could lead me away from God's purpose is corrected by divine wisdom, in Jesus' name. — Proverbs 3:5–6.</li>
+        <li>I receive grace to wait patiently for God's timing and refuse to run ahead of His instructions. — Isaiah 40:31.</li>
+        <li>My spiritual ears are attentive to the voice of the Holy Spirit, and I shall not be led by deception. — John 10:27.</li>
+        <li>Every opportunity ordained by God for my growth and advancement shall be recognised and properly utilised. — Revelation 3:8.</li>
+        <li>I receive wisdom to distinguish between divine opportunities and distractions, in Jesus' name. — Philippians 1:9–10.</li>
+        <li>My plans, ambitions and expectations are submitted to God's purpose for my life. — Proverbs 16:3.</li>
+        <li>I receive courage to obey God's instructions even when they differ from my personal expectations. — Joshua 1:9.</li>
+        <li>I declare that throughout this year, my life shall be directed by God's wisdom, established in His Word and sustained by His grace. — Psalm 48:14.</li>
+      </ol>
+
+      <p class="quote">"Your future is not secured by how much you know about tomorrow, but by how faithfully you follow the God who already knows tomorrow."</p>
+      <div class="series">Sequences of God Daily Devotionals · TWEA International</div>
+      <div class="dev-actions">
+        <button class="share-btn" onclick="shareDevotional(this)">
+          <svg viewBox="0 0 24 24"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7l7-4.1c.5.5 1.3.8 2.1.8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7l-7 4.1c-.5-.5-1.3-.8-2.1-.8-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.6-.3 2.1-.8l7.1 4.2c-.1.2-.1.4-.1.6 0 1.6 1.3 2.9 2.9 2.9s2.9-1.3 2.9-2.9-1.3-2.9-2.9-2.9z"/></svg>
+          Share
+        </button>
+      </div>
+    </div>
+
+    <!-- DEVOTIONAL 4 -->
+    <div class="devotional" data-devotional>
+      <div class="date">📖 Saturday, 2 January 2027 · Sequences of God Daily Devotionals</div>
+      <h3>WHEN GOD IS BUILDING YOUR CHARACTER IN SECRET</h3>
+      <div class="verse"><strong>Bible Reading:</strong> Genesis 39:20–23; Luke 16:10.</div>
+      <p>There are seasons in a person's life when progress appears invisible, opportunities seem limited and personal efforts do not receive the recognition they deserve. However, one of the important truths about God's dealings with His children is that He often develops character before entrusting them with greater responsibilities. Many people desire public recognition, influence and success, but few understand the importance of the private preparation that sustains these blessings. Consider the life of Joseph. He received dreams concerning his future, yet his journey involved betrayal, slavery and imprisonment. From a human perspective, these experiences appeared to contradict the promises he had received. Nevertheless, God was working through those seasons to develop qualities that would become essential for his future assignment. Joseph's experience teaches us that a difficult season does not necessarily mean that God has abandoned you. Sometimes, the place where nobody recognises your contribution becomes the environment where God develops your integrity, patience and capacity for responsibility.</p>
+      <p>Character is one of the most important foundations of lasting spiritual influence. Gifts may attract attention, knowledge may create opportunities and ability may open doors, but character determines how responsibly a person handles what has been entrusted to them. A believer must therefore understand that spiritual development involves more than acquiring knowledge or demonstrating spiritual gifts. It also involves allowing God's Word to transform attitudes, motives and behaviour. Luke chapter 16 verse 10 establishes the principle of faithfulness in little things. This means that the way you handle small responsibilities reveals something about your readiness for greater opportunities. Do not despise ordinary assignments, hidden acts of service or responsibilities that appear insignificant. Your attitude when nobody is watching matters to God. Practise honesty when dishonesty appears convenient, remain faithful when recognition is absent and maintain humility when opportunities for pride arise. These decisions form the foundation of a trustworthy life.</p>
+      <p>As you continue your journey with God, do not become frustrated because your development is taking place away from public attention. A tree develops its root system beneath the ground before its branches become visible. In the same way, spiritual maturity often develops through private decisions, personal discipline and consistent obedience. Use this season to strengthen your relationship with God, improve your understanding of Scripture and develop the character required for your future responsibilities. Avoid comparing your journey with the progress of others because everyone has a different process of development. What matters is that you remain faithful to God's instructions and allow Him to work within you. When the appropriate opportunities come, your character must be strong enough to sustain the responsibilities attached to them. Never become so eager to be seen by people that you neglect the person God is developing within you.</p>
+
+      <h4>Prophetic Prayer Declarations</h4>
+      <ol>
+        <li>Father, develop in me a character that reflects the nature and teachings of Jesus Christ. — Romans 8:29.</li>
+        <li>I receive grace to remain faithful in every responsibility committed into my hands. — 1 Corinthians 4:2.</li>
+        <li>Every weakness in my character that could hinder my spiritual growth receives divine correction, in Jesus' name. — Psalm 139:23–24.</li>
+        <li>I receive the discipline to maintain integrity even when nobody is watching. — Proverbs 10:9.</li>
+        <li>My heart is delivered from pride, jealousy and unhealthy competition, in Jesus' name. — Philippians 2:3–4.</li>
+        <li>I receive patience to embrace God's process without becoming discouraged. — Romans 5:3–4.</li>
+        <li>My private life shall be consistent with the Christian testimony I present publicly. — Matthew 6:6.</li>
+        <li>I receive wisdom to handle small opportunities faithfully and responsibly. — Luke 16:10.</li>
+        <li>Every experience that God permits in my journey shall contribute to my spiritual maturity, in Jesus' name. — James 1:2–4.</li>
+        <li>Father, prepare me inwardly for every responsibility and opportunity You have ordained for my life. — 2 Timothy 2:21.</li>
+      </ol>
+
+      <p class="quote">"God is more interested in developing the character that will sustain your future than merely giving you the opportunities you desire today."</p>
+      <div class="series">Sequences of God Daily Devotionals · TWEA International</div>
+      <div class="dev-actions">
+        <button class="share-btn" onclick="shareDevotional(this)">
+          <svg viewBox="0 0 24 24"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7l7-4.1c.5.5 1.3.8 2.1.8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7l-7 4.1c-.5-.5-1.3-.8-2.1-.8-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.6-.3 2.1-.8l7.1 4.2c-.1.2-.1.4-.1.6 0 1.6 1.3 2.9 2.9 2.9s2.9-1.3 2.9-2.9-1.3-2.9-2.9-2.9z"/></svg>
+          Share
+        </button>
+      </div>
+    </div>
+
+    <!-- DEVOTIONAL 5 -->
+    <div class="devotional" data-devotional>
+      <div class="date">📖 Sunday, 3 January 2027 · Sequences of God Daily Devotionals</div>
+      <h3>THE POWER OF A RENEWED MIND</h3>
+      <div class="verse"><strong>Bible Reading:</strong> Romans 12:1–2; Philippians 4:8.</div>
+      <p>One of the greatest battles a believer must learn to overcome is the battle that takes place in the mind. Many people desire a better life, stronger faith and greater spiritual experiences, yet they continue to entertain thought patterns that contradict the Word of God. The mind is important because it influences our perceptions, decisions, attitudes and responses to life's circumstances. What consistently occupies your thoughts eventually affects how you interpret your experiences and approach your responsibilities. This is why Romans chapter 12 verses 1–2 instructs believers not to conform to the pattern of this world but to be transformed by the renewing of their minds. Spiritual transformation is not merely about changing external behaviour; it involves allowing God's truth to reshape the way you think. When your thinking is controlled by fear, bitterness, insecurity and negative expectations, your decisions may become influenced by those same limitations. However, when your mind is consistently exposed to God's Word, you begin to develop a perspective that agrees with His promises and principles.</p>
+      <p>Renewing the mind requires intentional spiritual discipline. You cannot expect your thinking to become healthy while continuously feeding it with influences that produce fear, corruption, bitterness and unbelief. The Word of God must become a major source of your thoughts and convictions. Philippians chapter 4 verse 8 provides a practical instruction by encouraging believers to think about things that are true, honourable, just, pure, lovely and worthy of praise. This does not mean ignoring the realities of life or pretending that difficulties do not exist. Rather, it means refusing to allow negative circumstances to control your inner convictions. When challenges arise, train yourself to respond with the truth of Scripture instead of immediately surrendering to fear. When discouragement comes, remember God's faithfulness. When uncertainty arises, seek wisdom through prayer and the Word. Your mind requires continuous renewal because the influences around you constantly compete for your attention.</p>
+      <p>A renewed mind produces a transformed lifestyle. As your thinking becomes increasingly aligned with God's Word, your attitude towards people, responsibilities, challenges and opportunities begins to change. You become more disciplined in your decisions, more patient in difficult situations and more conscious of the importance of living according to biblical principles. This transformation also affects your spiritual growth because the quality of your thoughts influences your ability to recognise and follow God's instructions. Therefore, make a deliberate commitment to protect your mind. Refuse to entertain thoughts that encourage sin, resentment or hopelessness. Spend time studying Scripture, maintain a healthy prayer life and surround yourself with influences that strengthen your faith. Remember that transformation begins within before it becomes visible through your actions. Allow God's Word to renew your mind daily until your thoughts, decisions and lifestyle increasingly reflect the character of Christ.</p>
+
+      <h4>Prophetic Prayer Declarations</h4>
+      <ol>
+        <li>Father, renew my mind and align my thoughts with the truth of Your Word, in Jesus' name. — Romans 12:2.</li>
+        <li>Every negative pattern of thinking that contradicts God's promises is broken in my life, in Jesus' name. — 2 Corinthians 10:4–5.</li>
+        <li>I receive grace to maintain pure, wholesome and spiritually productive thoughts. — Philippians 4:8.</li>
+        <li>My mind is delivered from fear, anxiety and unnecessary worry, in Jesus' name. — 2 Timothy 1:7.</li>
+        <li>I receive wisdom and understanding to make decisions that honour God. — Proverbs 2:6–7.</li>
+        <li>Every thought of discouragement and hopelessness gives way to the confidence that comes through God's Word. — Isaiah 26:3.</li>
+        <li>My imagination and convictions shall be governed by the truth of Scripture. — John 17:17.</li>
+        <li>I receive the discipline to reject ungodly influences and protect my spiritual life. — Proverbs 4:23.</li>
+        <li>My thoughts, words and actions shall increasingly reflect the character of Jesus Christ. — Philippians 2:5.</li>
+        <li>I declare that I am growing in spiritual understanding, sound judgment and a renewed perspective of life, in Jesus' name. — Ephesians 4:22–24.</li>
+      </ol>
+
+      <p class="quote">"Your life will increasingly reflect the direction of your thoughts; allow God's Word to shape your mind before the pressures of life shape your decisions."</p>
+      <div class="series">Sequences of God Daily Devotionals · TWEA International</div>
+      <div class="dev-actions">
+        <button class="share-btn" onclick="shareDevotional(this)">
+          <svg viewBox="0 0 24 24"><path d="M18 16.1c-.8 0-1.5.3-2 .8l-7.1-4.2c.1-.2.1-.5.1-.7s0-.5-.1-.7l7-4.1c.5.5 1.3.8 2.1.8 1.7 0 3-1.3 3-3s-1.3-3-3-3-3 1.3-3 3c0 .2 0 .5.1.7l-7 4.1c-.5-.5-1.3-.8-2.1-.8-1.7 0-3 1.3-3 3s1.3 3 3 3c.8 0 1.6-.3 2.1-.8l7.1 4.2c-.1.2-.1.4-.1.6 0 1.6 1.3 2.9 2.9 2.9s2.9-1.3 2.9-2.9-1.3-2.9-2.9-2.9z"/></svg>
+          Share
+        </button>
+      </div>
+    </div>
+
   </div>
 </section>
 
@@ -124,6 +296,63 @@ footer{background:var(--navy);color:#b9c5dd;padding:3rem 1.2rem 1.5rem;font-size
   </a>
 </div>
 
-<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<div class="toast" id="toast">Link copied to clipboard ✅</div>
+
+<script>
+document.getElementById('yr').textContent=new Date().getFullYear();
+
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg;
+  t.classList.add('show');
+  clearTimeout(t._timer);
+  t._timer=setTimeout(()=>t.classList.remove('show'),2200);
+}
+
+function shareDevotional(btn){
+  const card=btn.closest('[data-devotional]');
+  const title=card.querySelector('h3').textContent.trim();
+  const date=card.querySelector('.date').textContent.trim();
+  const verse=card.querySelector('.verse').textContent.trim();
+  const firstPara=card.querySelector('p').textContent.trim();
+
+  const shareData={
+    title:`${title} | TWEA Devotional`,
+    text:`${title}\n\n${date}\n\n${verse}\n\n${firstPara}\n\nRead the full devotional at True Worshippers Evangelical Assembly International.`,
+    url:window.location.href
+  };
+
+  if(navigator.share){
+    navigator.share(shareData)
+      .then(()=>showToast('Shared successfully ✅'))
+      .catch(err=>{ if(err && err.name!=='AbortError') copyFallback(shareData); });
+  } else {
+    copyFallback(shareData);
+  }
+}
+
+function copyFallback(data){
+  const text=`${data.title}\n\n${data.text}\n\n${data.url}`;
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text)
+      .then(()=>showToast('Devotional copied — paste to share ✅'))
+      .catch(()=>legacyCopy(text));
+  } else {
+    legacyCopy(text);
+  }
+}
+
+function legacyCopy(text){
+  const ta=document.createElement('textarea');
+  ta.value=text;
+  ta.style.position='fixed';
+  ta.style.opacity='0';
+  document.body.appendChild(ta);
+  ta.select();
+  try{ document.execCommand('copy'); showToast('Devotional copied — paste to share ✅'); }
+  catch(e){ showToast('Unable to copy. Please share the page link.'); }
+  document.body.removeChild(ta);
+}
+</script>
 </body>
 </html>
