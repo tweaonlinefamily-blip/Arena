@@ -4,7 +4,203 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Our Ministers | True Worshippers Evangelical Assembly Int'l</title>
-<link rel="stylesheet" href="style.css">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #f7f7f7;
+    color: #222;
+    line-height: 1.6;
+  }
+
+  /* Topbar */
+  .topbar {
+    background: #111;
+    color: #eee;
+    font-size: 0.82rem;
+    padding: 0.5rem 1rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    justify-content: center;
+  }
+  .topbar strong { color: #d4af37; }
+
+  /* Header / Nav */
+  header {
+    background: #fff;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+  .nav {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0.8rem 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+  }
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    text-decoration: none;
+    color: #111;
+  }
+  .logo {
+    background: #d4af37;
+    color: #111;
+    font-weight: 800;
+    width: 42px;
+    height: 42px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+  }
+  .brand-text b { display: block; font-size: 0.95rem; }
+  .brand-text span { font-size: 0.75rem; color: #c9a227; letter-spacing: 1px; }
+
+  .hamburger {
+    display: none;
+    background: none;
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+  }
+  nav ul {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  nav ul li a {
+    text-decoration: none;
+    color: #222;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  nav ul li a:hover, nav ul li a.active { color: #c9a227; }
+  .btn-gold {
+    background: #d4af37;
+    color: #111 !important;
+    padding: 0.45rem 1rem;
+    border-radius: 5px;
+    font-weight: 600;
+  }
+
+  /* Hero */
+  .page-hero {
+    background: linear-gradient(rgba(0,0,0,0.72), rgba(0,0,0,0.72)), #1a1a1a;
+    color: #fff;
+    text-align: center;
+    padding: 3.5rem 1rem;
+  }
+  .page-hero h1 { font-size: 2rem; color: #d4af37; margin-bottom: 0.4rem; }
+  .page-hero p { font-size: 0.95rem; color: #ddd; }
+
+  /* Ministers Section */
+  section { padding: 2.5rem 1rem; }
+  .container { max-width: 1000px; margin: 0 auto; }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+  .minister {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 4px 14px rgba(0,0,0,0.08);
+    overflow: hidden;
+    transition: transform 0.2s;
+  }
+  .minister:hover { transform: translateY(-4px); }
+  .minister .photo {
+    width: 100%;
+    height: 340px;
+    overflow: hidden;
+    background: #eaeaea;
+  }
+  .minister .photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center top;
+    display: block;
+  }
+  .minister .info { padding: 1.2rem; }
+  .minister .info h4 {
+    font-size: 1.1rem;
+    margin-bottom: 0.2rem;
+    color: #111;
+  }
+  .minister .role {
+    color: #c9a227;
+    font-weight: 600;
+    font-size: 0.9rem;
+    margin-bottom: 0.6rem;
+  }
+  .minister .info p { font-size: 0.88rem; color: #555; }
+
+  /* Footer */
+  footer {
+    background: #111;
+    color: #aaa;
+    text-align: center;
+    padding: 1.2rem;
+    font-size: 0.82rem;
+    margin-top: 2rem;
+  }
+
+  /* Floating Social Buttons */
+  .float-social {
+    position: fixed;
+    bottom: 1.2rem;
+    right: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    z-index: 200;
+  }
+  .float-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-decoration: none;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+    transition: transform 0.2s;
+  }
+  .float-btn:hover { transform: scale(1.08); }
+  .float-btn.whatsapp { background: #25D366; }
+  .float-btn.telegram { background: #0088cc; }
+
+  /* Mobile Responsive */
+  @media (max-width: 768px) {
+    .hamburger { display: block; }
+    nav ul {
+      display: none;
+      flex-direction: column;
+      width: 100%;
+      background: #fff;
+      padding: 0.8rem 0;
+      margin-top: 0.8rem;
+      border-top: 1px solid #eee;
+    }
+    nav ul.open { display: flex; }
+    nav ul li { padding: 0.4rem 0; }
+    .page-hero h1 { font-size: 1.6rem; }
+    .minister .photo { height: 300px; }
+  }
+</style>
 </head>
 <body>
 
@@ -17,7 +213,13 @@
 
 <header>
   <div class="nav">
-    <a href="index.html" class="brand"><div class="logo">TW</div><div class="brand-text"><b>True Worshippers Evangelical Assembly</b><span>International</span></div></a>
+    <a href="index.html" class="brand">
+      <div class="logo">TW</div>
+      <div class="brand-text">
+        <b>True Worshippers Evangelical Assembly</b>
+        <span>International</span>
+      </div>
+    </a>
     <button class="hamburger" onclick="document.getElementById('menu').classList.toggle('open')">☰</button>
     <nav>
       <ul id="menu">
@@ -29,26 +231,52 @@
         <li><a href="messages.html">Messages</a></li>
         <li><a href="live.html">Live</a></li>
         <li><a href="give.html">Give</a></li>
-        <li><a href="contact.html" class="btn btn-gold" style="margin-left:.4rem">Prayer</a></li>
+        <li><a href="contact.html" class="btn-gold" style="margin-left:.4rem">Prayer</a></li>
       </ul>
     </nav>
   </div>
 </header>
 
-<div class="page-hero"><h1>Our Ministers</h1><p>Servants of God who lead our congregation with love, humility, and the Word.</p></div>
+<div class="page-hero">
+  <h1>Our Ministers</h1>
+  <p>Servants of God who lead our congregation with love, humility, and the Word.</p>
+</div>
 
 <section>
   <div class="container">
-    <div class="grid g4">
-      <div class="minister"><div class="photo">PA</div><div class="info"><h4>Pastor [Full Name]</h4><div class="role">Senior Pastor</div><p>Lead pastor and founder, passionate about true worship and discipleship.</p></div></div>
-      <div class="minister"><div class="photo">PA</div><div class="info"><h4>Pastor [Full Name]</h4><div class="role">Associate Pastor</div><p>Oversees pastoral care, counseling, and church administration.</p></div></div>
-      <div class="minister"><div class="photo">WO</div><div class="info"><h4>Minister [Full Name]</h4><div class="role">Worship Leader</div><p>Leads the worship team in ushering the congregation into God's presence.</p></div></div>
-      <div class="minister"><div class="photo">YO</div><div class="info"><h4>Minister [Full Name]</h4><div class="role">Youth Pastor</div><p>Discipling the next generation and guiding young believers in Christ.</p></div></div>
+    <div class="grid">
+
+      <!-- Apostle Daniel Adebowale -->
+      <div class="minister">
+        <div class="photo">
+          <img src="apostle-daniel.jpg" alt="Apostle Daniel Adebowale">
+        </div>
+        <div class="info">
+          <h4>Apostle Daniel Adebowale</h4>
+          <div class="role">Senior Pastor &amp; Founder</div>
+          <p>Founder and Senior Pastor of True Worshippers Evangelical Assembly International, passionate about true worship, sound doctrine, and raising disciples for Christ.</p>
+        </div>
+      </div>
+
+      <!-- Rev. Mrs. Deborah Adebowale -->
+      <div class="minister">
+        <div class="photo">
+          <img src="rev-deborah.jpg" alt="Rev. Mrs. Deborah Adebowale">
+        </div>
+        <div class="info">
+          <h4>Rev. Mrs. Deborah Adebowale</h4>
+          <div class="role">Senior Pastor &amp; Founder</div>
+          <p>Co-founder and minister of the gospel, devoted to prayer, women's ministry, pastoral care, and nurturing believers in the love and truth of Christ.</p>
+        </div>
+      </div>
+
     </div>
   </div>
 </section>
 
-<footer><div class="foot-bottom">© <span id="yr"></span> True Worshippers Evangelical Assembly International.</div></footer>
+<footer>
+  <div class="foot-bottom">© <span id="yr"></span> True Worshippers Evangelical Assembly International.</div>
+</footer>
 
 <div class="float-social">
   <a href="https://chat.whatsapp.com/CplxxsPstHxCmsAAf8k0x4" target="_blank" rel="noopener" class="float-btn whatsapp" title="Join our WhatsApp Group">
@@ -59,6 +287,8 @@
   </a>
 </div>
 
-<script>document.getElementById('yr').textContent=new Date().getFullYear();</script>
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+</script>
 </body>
 </html>
