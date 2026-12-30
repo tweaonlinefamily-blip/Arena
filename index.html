@@ -41,9 +41,9 @@
     }
     .topbar strong { color: var(--gold-light); }
 
-    /* ---------- MARQUEE (Church adverts, welcome, HQ) ---------- */
+    /* ---------- MARQUEE ---------- */
     .marquee-bar {
-      background: #fff9e6;            /* soft gold/cream backdrop */
+      background: #fff9e6;
       border-top: 2px solid var(--gold);
       border-bottom: 2px solid var(--gold);
       padding: .6rem 0;
@@ -73,7 +73,6 @@
     .marquee-track .emoji {
       margin-right: .3rem;
     }
-    /* subtle pause on hover */
     .marquee-bar:hover .marquee-track {
       animation-play-state: paused;
     }
@@ -81,7 +80,6 @@
       0%   { transform: translateX(0); }
       100% { transform: translateX(-50%); }
     }
-    /* Accessibility / reduced motion */
     @media (prefers-reduced-motion: reduce) {
       .marquee-track {
         animation: none;
@@ -211,6 +209,34 @@
     .hero h1 em {
       color: var(--gold-light);
       font-style: normal;
+    }
+    /* ---------- PROFESSIONAL BLINKING "TWEA" ---------- */
+    .hero h1 .twea-blink {
+      display: inline-block;
+      font-weight: 900;
+      letter-spacing: 0.06em;
+      color: var(--gold-light);
+      text-shadow: 0 0 12px rgba(230, 198, 92, 0.45);
+      animation: professionalBlink 3.2s ease-in-out infinite;
+      /* subtle: opacity + gentle glow pulse — professional, not jarring */
+    }
+    @keyframes professionalBlink {
+      0%, 100% {
+        opacity: 1;
+        text-shadow: 0 0 12px rgba(230, 198, 92, 0.45), 0 0 28px rgba(230, 198, 92, 0.15);
+      }
+      50% {
+        opacity: 0.55;
+        text-shadow: 0 0 6px rgba(230, 198, 92, 0.25), 0 0 14px rgba(230, 198, 92, 0.08);
+      }
+    }
+    /* respect reduced motion: static, fully visible */
+    @media (prefers-reduced-motion: reduce) {
+      .hero h1 .twea-blink {
+        animation: none;
+        opacity: 1;
+        text-shadow: 0 0 12px rgba(230, 198, 92, 0.45);
+      }
     }
     .hero p {
       max-width: 640px;
@@ -411,10 +437,10 @@
     <span>📞 <strong>Alt:</strong> 08103256020</span>
   </div>
 
-  <!-- ========== MARQUEE (CHURCH ADVERTS, WELCOME, HQ, EVENTS) ========== -->
+  <!-- ========== MARQUEE ========== -->
   <div class="marquee-bar" aria-label="Church announcements and welcome message">
     <div class="marquee-track">
-      <!-- Duplicate content for seamless looping (two identical blocks) -->
+      <!-- Block 1 -->
       <span><span class="emoji">🙏</span> <span class="highlight">Welcome to TWEA Online Family!</span> — True Worshippers Evangelical Assembly Inc.</span>
       <span><span class="emoji">⛪</span> <span class="highlight">Headquarters:</span> Ado-Ekiti, Ekiti State, Nigeria</span>
       <span><span class="emoji">🔥</span> <span class="highlight">Sunday Worship:</span> 8:00 AM &amp; 10:30 AM | <span class="highlight">Midweek Service:</span> Wed 6:00 PM</span>
@@ -423,7 +449,7 @@
       <span><span class="emoji">🙌</span> <span class="highlight">“Worship the Lord in the beauty of holiness.”</span> — Psalm 96:9</span>
       <span><span class="emoji">🌍</span> <span class="highlight">Join our Online Family</span> — Live streaming every Sunday on YouTube &amp; Facebook</span>
       <span><span class="emoji">💛</span> <span class="highlight">Give generously</span> — Support the ministry and spread the Gospel</span>
-      <!-- Second identical block for seamless animation -->
+      <!-- Block 2 (identical for seamless loop) -->
       <span><span class="emoji">🙏</span> <span class="highlight">Welcome to TWEA Online Family!</span> — True Worshippers Evangelical Assembly Inc.</span>
       <span><span class="emoji">⛪</span> <span class="highlight">Headquarters:</span> Ado-Ekiti, Ekiti State, Nigeria</span>
       <span><span class="emoji">🔥</span> <span class="highlight">Sunday Worship:</span> 8:00 AM &amp; 10:30 AM | <span class="highlight">Midweek Service:</span> Wed 6:00 PM</span>
@@ -467,7 +493,9 @@
   <section class="hero">
     <div>
       <span class="hero-tag">Welcome to the Family of Faith</span>
-      <h1>True Worshippers <em>Evangelical Assembly</em> International</h1>
+      <h1>
+        <span class="twea-blink">TWEA</span> <em>Evangelical Assembly</em> International
+      </h1>
       <p>Raising true worshippers who worship God in spirit and in truth, empowered by the Word, transformed by prayer, and sent to the nations.</p>
       <div class="hero-actions">
         <a href="live.html" class="btn btn-gold">▶ Watch Live Service</a>
